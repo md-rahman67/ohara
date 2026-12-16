@@ -5,3 +5,8 @@ export const registerSchema = joi.object({
     email: joi.string().email().required().trim().lowercase(),
     password: joi.string().min(8).required()
 });
+
+export const loginSchema = joi.object({
+    email: joi.string().email().required().trim().lowercase(),
+    password: joi.string().min(8).required()
+});
