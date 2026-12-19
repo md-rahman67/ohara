@@ -22,22 +22,17 @@ export const protectRoute = (
     const secret = process.env.JWT_SECRET;
 
     if (!secret) {
-
-      res.status(500).json({
-        message: "server configuration error: JWT_SECRET is not set",
-      });
-
-      return;
+      return next(new Error("JWT_SECRET is missing"));
     }
 
     const decoded = jwt.verify(token, secret) as JwtPayload;
 
-    if(typeof decoded === "string" || typeof decoded.userId !== "string") {
+    if (typeof decoded === "string" || typeof decoded.userId !== "string") {
 
       res.status(401).json({
         message: "Invalid token payload",
       });
-      
+
       return;
     }
 

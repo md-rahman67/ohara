@@ -38,7 +38,7 @@ export const registerUser = async (req: Request, res: Response) => {
 
 /** POST /api/auth/login checks the credentials and sets the token cookie. */
 export const loginUser = async (req: Request, res: Response) => {
-    try {
+
         const {error, value} = loginSchema.validate(req.body);
 
         if(error) {
@@ -76,10 +76,7 @@ export const loginUser = async (req: Request, res: Response) => {
         });
 
         res.json({message: "User logged in successfully"});
-    } catch (err) {
-        console.error(err);
-        throw new ExpressError(400, "Server error");
-    }
+
 };
 
 /** POST /api/auth/logout clears the token cookie. */
