@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { User } from "../models/user.model.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import ExpressError from "../utils/ExpressError.js";
 
 import { registerSchema, loginSchema } from "../validators/auth.validator.js";
 
@@ -11,7 +12,7 @@ export const registerUser = async (req: Request, res: Response) => {
     const {error, value} = registerSchema.validate(req.body);
 
     if(error) {
-        return res.status(400).json({error: error.details[0]?.message});
+        throw new ExpressError(400, error.details[0]?.message || "Invalid input");
     }
 
     const {name, email, password} = value;
@@ -19,7 +20,7 @@ export const registerUser = async (req: Request, res: Response) => {
     const existingUser = await User.findOne({email});
 
     if(existingUser) {
-        return res.status(400).json({error: "User already exists"});
+        throw new ExpressError(400, "User already exists");
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
@@ -41,7 +42,7 @@ export const loginUser = async (req: Request, res: Response) => {
         const {error, value} = loginSchema.validate(req.body);
 
         if(error) {
-            return res.status(400).json({error: error.details[0]?.message});
+            throw new ExpressError(400, error.details[0]?.message || "Invalid input");
         }
 
         const {email, password} = value;
@@ -50,13 +51,13 @@ export const loginUser = async (req: Request, res: Response) => {
         const user = await User.findOne({email}).select("+password");
 
         if(!user) {
-            return res.status(400).json({error: "Invalid email or password"});
+            throw new ExpressError(400, "Invalid email or password");
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
 
         if(!isMatch) {
-            return res.status(400).json({error: "Invalid email or password"});
+            throw new ExpressError(400, "Invalid email or password");
         }
 
         const secret = process.env.JWT_SECRET;
@@ -77,7 +78,7 @@ export const loginUser = async (req: Request, res: Response) => {
         res.json({message: "User logged in successfully"});
     } catch (err) {
         console.error(err);
-        res.status(500).json({error: "Server error"});
+        throw new ExpressError(400, "Server error");
     }
 };
 
@@ -88,6 +89,6 @@ export const logoutUser = (req: Request, res: Response) => {
         res.status(200).json({message: "User logged out successfully"});
     } catch (err) {
         console.error(err);
-        res.status(500).json({error: "Server error"});
+        throw new ExpressError(500, "Server error");
     }
 }
