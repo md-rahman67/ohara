@@ -31,7 +31,7 @@ export const protectRoute = (
 
     const decoded = jwt.verify(token, secret) as JwtPayload;
 
-    if(typeof decoded.userId !== "string" || typeof decoded === "string") {
+    if(typeof decoded === "string" || typeof decoded.userId !== "string") {
 
       res.status(401).json({
         message: "Invalid token payload",
