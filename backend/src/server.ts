@@ -4,6 +4,7 @@ import {connectDB} from './config/db.js';
 
 const PORT: number = Number(process.env.PORT) || 5000;
 
+/** Starts the HTTP server after MongoDB connects. */
 const startServer = async () => {
     try {
         await connectDB();

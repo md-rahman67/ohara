@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import { registerSchema, loginSchema } from "../validators/auth.validator.js";
 
 
+/** POST /api/auth/register creates a user with a hashed password. */
 export const registerUser = async (req: Request, res: Response) => {
     const {error, value} = registerSchema.validate(req.body);
 
@@ -34,6 +35,7 @@ export const registerUser = async (req: Request, res: Response) => {
     res.status(201).json({message: "User created successfully"});
 };
 
+/** POST /api/auth/login checks the credentials and sets the token cookie. */
 export const loginUser = async (req: Request, res: Response) => {
     try {
         const {error, value} = loginSchema.validate(req.body);
@@ -44,6 +46,7 @@ export const loginUser = async (req: Request, res: Response) => {
 
         const {email, password} = value;
 
+        // User queries hide the password hash by default. Login needs it for comparison.
         const user = await User.findOne({email}).select("+password");
 
         if(!user) {
@@ -78,6 +81,7 @@ export const loginUser = async (req: Request, res: Response) => {
     }
 };
 
+/** POST /api/auth/logout clears the token cookie. */
 export const logoutUser = (req: Request, res: Response) => {
     try {
         res.clearCookie("token");

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 
+/** Verifies the token cookie and passes the user ID to the next handler in res.locals.userId. */
 export const protectRoute = (
   req: Request,
   res: Response,
@@ -40,7 +41,6 @@ export const protectRoute = (
       return;
     }
 
-    // We'll use this user ID in protected controllers.
     res.locals.userId = decoded.userId;
 
     next();

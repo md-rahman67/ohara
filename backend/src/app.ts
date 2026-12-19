@@ -9,6 +9,7 @@ app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 
 
+/** GET / returns the API welcome message. */
 app.get('/', (req, res) => {
     res.json({ message: 'welcome to OHARA' });
 });

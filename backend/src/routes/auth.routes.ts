@@ -11,6 +11,7 @@ router.post("/login", limiter, loginUser);
 
 router.post("/logout", logoutUser);
 
+/** GET /api/auth/me returns the authenticated user's ID. */
 router.get("/me", protectRoute, (req, res) => {
    res.status(200).json({
       message: "You are authenticated",
