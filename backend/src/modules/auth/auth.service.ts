@@ -2,17 +2,29 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import ExpressError from "../../utils/ExpressError.js";
 import { User } from "../user/user.model.js";
+import { University } from "../university/university.model.js";
 
 /** Creates a user after checking the email and hashing the password. */
-export const createUser = async (name: string, email: string, password: string) => {
+export const createUser = async (name: string, email: string, password: string, universityId: string) => {
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
         throw new ExpressError(400, "User already exists");
     }
 
+    const university = await University.findById(universityId);
+
+    if (!university) {
+        throw new ExpressError(404, "University not found");
+    }
+
     const hashedPassword = await bcrypt.hash(password, 12);
-    const user = new User({ name, email, password: hashedPassword });
+    const user = new User({
+        name,
+        email, password: hashedPassword,
+        universityId
+    });
+
     await user.save();
 };
 

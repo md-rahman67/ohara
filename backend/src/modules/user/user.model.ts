@@ -17,7 +17,13 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         select: false
+    },
+    universityId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'University',
+        required: true
     }
-}, {timestamps: true});
+
+}, { timestamps: true });
 
 export const User = mongoose.model('User', userSchema);
