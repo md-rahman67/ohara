@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import ExpressError from "../../utils/ExpressError.js";
-import { User } from "./user.model.js";
+import { User } from "../user/user.model.js";
 
 /** Creates a user after checking the email and hashing the password. */
 export const createUser = async (name: string, email: string, password: string) => {

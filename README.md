@@ -8,7 +8,7 @@ Auth code lives in [backend/src/modules/auth](backend/src/modules/auth). For reg
 
 ## 📁 Planned project structure
 
-The next milestone is a text-and-link feed for verified students. Each post belongs to one university. The backend will use the signed-in student's verified membership to decide which posts they can read or create.
+During registration, students will select their university from a dropdown populated from the University model. The User model will store the selected university's ID in `universityId`. The university's name and other details will live in its own record, which many users can reference. The campus feed will show posts for the university saved on the signed-in user's account.
 
 ```text
 📁 ohara/
@@ -23,15 +23,16 @@ The next milestone is a text-and-link feed for verified students. Each post belo
 │       │   ├── auth.routes.ts
 │       │   ├── auth.controller.ts
 │       │   ├── auth.service.ts
-│       │   ├── auth.validator.ts
-│       │   └── user.model.ts
-│       ├── 📁 universities/         # Next: verify campus membership
+│       │   └── auth.validator.ts
+│       ├── 📁 user/                 # User model
+│       │   └── user.model.ts        # Planned: store the selected universityId
+│       ├── 📁 universities/         # Planned: registration dropdown options
+│       │   └── university.model.ts  # University name and other details
 │       ├── 📁 posts/                # Next: campus feed, questions and links
 │       └── 📁 attachments/          # Later: PDFs, photos and videos
 ├── 📁 frontend/src/                 # Planned React + TypeScript app
 │   ├── 📁 features/
-│   │   ├── 📁 auth/                 # Register and sign in
-│   │   ├── 📁 verification/         # Verify university membership
+│   │   ├── 📁 auth/                 # Sign up with a university dropdown
 │   │   └── 📁 feed/                 # Read and write campus posts
 │   ├── 📁 components/               # Shared UI
 │   └── 📁 api/                      # Calls to the backend
