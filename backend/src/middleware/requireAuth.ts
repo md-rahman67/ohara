@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt, { type JwtPayload } from "jsonwebtoken";
+import ExpressError from "../utils/ExpressError.js";
 
 /** Verifies the token cookie and passes the user ID to the next handler in res.locals.userId. */
 export const protectRoute = (
@@ -10,30 +11,20 @@ export const protectRoute = (
   const token = req.cookies?.token;
 
   if (!token) {
-
-    res.status(401).json({
-      message: "Please login first",
-    });
-
-    return;
+    return next(new ExpressError(401, "Please login first"));
   }
 
   try {
     const secret = process.env.JWT_SECRET;
 
     if (!secret) {
-      return next(new Error("JWT_SECRET is missing"));
+      return next(new ExpressError(500, "JWT_SECRET is missing"));
     }
 
     const decoded = jwt.verify(token, secret) as JwtPayload;
 
     if (typeof decoded === "string" || typeof decoded.userId !== "string") {
-
-      res.status(401).json({
-        message: "Invalid token payload",
-      });
-
-      return;
+      return next(new ExpressError(401, "Invalid token payload"));
     }
 
     res.locals.userId = decoded.userId;
@@ -42,9 +33,7 @@ export const protectRoute = (
 
   } catch {
 
-    res.status(401).json({
-      message: "Invalid or expired token",
-    });
+    return next(new ExpressError(401, "Invalid or expired token"));
 
   }
 };

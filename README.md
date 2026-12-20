@@ -3,3 +3,41 @@
 Ohara is a **practice project** built to learn backend development. The goal is a private feed for each university where students can ask questions and share notes, past exam papers, and useful links.
 
 The backend currently supports registration, login, logout, and a protected `/api/auth/me` route. Login uses an HTTP-only cookie and is rate-limited.
+
+Auth code lives in [backend/src/modules/auth](backend/src/modules/auth). For registration and login, the route calls a controller to validate the request. The controller calls the service to look up users, hash or check passwords, and issue login tokens. The controller then sends the HTTP response.
+
+## 📁 Planned project structure
+
+The next milestone is a text-and-link feed for verified students. Each post belongs to one university. The backend will use the signed-in student's verified membership to decide which posts they can read or create.
+
+```text
+📁 ohara/
+├── 📁 backend/src/
+│   ├── app.ts                       # Express app and routes
+│   ├── server.ts                    # Start the API
+│   ├── 📁 config/                   # Database connection
+│   ├── 📁 middleware/               # Auth guard, rate limiting, errors
+│   ├── 📁 utils/                    # Shared API error class
+│   └── 📁 modules/
+│       ├── 📁 auth/                 # Accounts, login and sessions
+│       │   ├── auth.routes.ts
+│       │   ├── auth.controller.ts
+│       │   ├── auth.service.ts
+│       │   ├── auth.validator.ts
+│       │   └── user.model.ts
+│       ├── 📁 universities/         # Next: verify campus membership
+│       ├── 📁 posts/                # Next: campus feed, questions and links
+│       └── 📁 attachments/          # Later: PDFs, photos and videos
+├── 📁 frontend/src/                 # Planned React + TypeScript app
+│   ├── 📁 features/
+│   │   ├── 📁 auth/                 # Register and sign in
+│   │   ├── 📁 verification/         # Verify university membership
+│   │   └── 📁 feed/                 # Read and write campus posts
+│   ├── 📁 components/               # Shared UI
+│   └── 📁 api/                      # Calls to the backend
+└── 📁 vison/                        # Project diagram
+```
+
+In the planned feed, students can post a Drive link to notes or a past paper, or share a Telegram group. Direct uploads come later.
+
+[Download the diagram (PDF)](vison/ohara-structure.pdf) · [View the image (PNG)](vison/ohara-structure.png)
