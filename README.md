@@ -8,7 +8,7 @@ Auth code lives in [backend/src/modules/auth](backend/src/modules/auth). For reg
 
 ## 📁 Planned project structure
 
-During registration, students will select their university from a dropdown populated from the University model. The User model will store the selected university's ID in `universityId`. The university's name and other details will live in its own record, which many users can reference. The campus feed will show posts for the university saved on the signed-in user's account.
+ The campus feed will show posts for the university saved on the signed-in user's account.
 
 ```text
 📁 ohara/
