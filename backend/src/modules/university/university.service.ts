@@ -11,3 +11,13 @@ export const getAllUniversities = async () => {
 
     return universities;
 }
+
+export const getUniversityById = async (id: string) => {
+    const university = await University.findById(id);
+
+    if (!university) {
+        throw new ExpressError(404, "no university found");
+    }
+
+    return university;
+}
