@@ -34,13 +34,13 @@ export const authenticateUser = async (email: string, password: string) => {
     const user = await User.findOne({ email }).select("+password");
 
     if (!user) {
-        throw new ExpressError(400, "Invalid email or password");
+        throw new ExpressError(401, "Invalid email or password");
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-        throw new ExpressError(400, "Invalid email or password");
+        throw new ExpressError(401, "Invalid email or password");
     }
 
     const secret = process.env.JWT_SECRET;
