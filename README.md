@@ -27,7 +27,10 @@ Auth code lives in [backend/src/modules/auth](backend/src/modules/auth). For reg
 │       ├── 📁 user/                 # User model
 │       │   └── user.model.ts        # Planned: store the selected universityId
 │       ├── 📁 universities/         # Planned: registration dropdown options
-│       │   └── university.model.ts  # University name and other details
+│       │   ├── university.routes.ts 
+│       │   ├── university.controller.ts
+│       │   ├── university.service.ts  
+│       │   └── university.model.ts 
 │       ├── 📁 posts/                # Next: campus feed, questions and links
 │       └── 📁 attachments/          # Later: PDFs, photos and videos
 ├── 📁 frontend/src/                 # Planned React + TypeScript app
