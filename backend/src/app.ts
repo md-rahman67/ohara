@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use('/api/auth', authRoutes);
-app.use('/api/university', universityRoutes);
+app.use('/api', universityRoutes);
 
 
 /** GET / returns the API welcome message. */
