@@ -4,12 +4,13 @@ import ExpressError from "../../utils/ExpressError.js";
 import { User } from "../user/user.model.js";
 import { University } from "../university/university.model.js";
 
+
 /** Creates a user after checking the email and hashing the password. */
 export const createUser = async (name: string, email: string, password: string, universityId: string) => {
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
-        throw new ExpressError(400, "User already exists");
+        throw new ExpressError(404, "User already exists");
     }
 
     const university = await University.findById(universityId);

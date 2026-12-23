@@ -33,15 +33,15 @@ Auth code lives in [backend/src/modules/auth](backend/src/modules/auth). For reg
 │       │   └── university.model.ts 
 │       ├── 📁 posts/                # Next: campus feed, questions and links
 │       └── 📁 attachments/          # Later: PDFs, photos and videos
-├── 📁 frontend/src/                 # Planned React + TypeScript app
+<!-- ├── 📁 frontend/src/                 # Planned React + TypeScript app
 │   ├── 📁 features/
 │   │   ├── 📁 auth/                 # Sign up with a university dropdown
 │   │   └── 📁 feed/                 # Read and write campus posts
 │   ├── 📁 components/               # Shared UI
-│   └── 📁 api/                      # Calls to the backend
-└── 📁 vison/                        # Project diagram
+│   └── 📁 api/                      # Calls to the backend -->
+└── 📁 vision/                        # Project diagram
 ```
 
 In the planned feed, students can post a Drive link to notes or a past paper, or share a Telegram group. Direct uploads come later.
 
-[Download the diagram (PDF)](vison/ohara-structure.pdf) · [View the image (PNG)](vison/ohara-structure.png)
+[Download the diagram (PDF)](vision/ohara-structure.pdf) · [View the image (PNG)](vision/ohara-structure.png)

@@ -13,9 +13,9 @@ export const registerUser = async (req: Request, res: Response) => {
 
     const { name, email, password, universityId } = value;
 
-    await createUser(name, email, password, universityId);
+    const newUser = await createUser(name, email, password, universityId);
 
-    res.status(201).json({ message: "User created successfully" });
+    res.status(201).json({ message: "User created successfully", newUser: newUser });
 };
 
 /** POST /api/auth/login checks the credentials and sets the token cookie. */

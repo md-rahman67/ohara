@@ -5,6 +5,6 @@ const router = Router();
 
 router.get("/universities", allUniversities);
 
-router.get("/university/:id", oneUniversity);
+router.get("/universities/:id", oneUniversity);
 
 export default router;
