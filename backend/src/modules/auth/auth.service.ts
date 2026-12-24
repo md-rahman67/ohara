@@ -10,7 +10,7 @@ export const createUser = async (name: string, email: string, password: string, 
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
-        throw new ExpressError(404, "User already exists");
+        throw new ExpressError(409, "User already exists");
     }
 
     const university = await University.findById(universityId);
@@ -19,7 +19,7 @@ export const createUser = async (name: string, email: string, password: string, 
         throw new ExpressError(404, "University not found");
     }
 
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const hashedPassword: string = await bcrypt.hash(password, 12);
     const user = new User({
         name,
         email, password: hashedPassword,
@@ -38,13 +38,13 @@ export const authenticateUser = async (email: string, password: string) => {
         throw new ExpressError(401, "Invalid email or password");
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch: boolean = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
         throw new ExpressError(401, "Invalid email or password");
     }
 
-    const secret = process.env.JWT_SECRET;
+    const secret: string | undefined = process.env.JWT_SECRET;
     if (!secret) {
         throw new ExpressError(500, "JWT_SECRET is missing or empty");
     }

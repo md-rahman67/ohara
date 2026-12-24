@@ -15,7 +15,7 @@ export const protectRoute = (
   }
 
   try {
-    const secret = process.env.JWT_SECRET;
+    const secret: string | undefined = process.env.JWT_SECRET;
 
     if (!secret) {
       return next(new ExpressError(500, "JWT_SECRET is missing"));
