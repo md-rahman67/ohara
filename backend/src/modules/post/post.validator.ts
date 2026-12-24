@@ -1,12 +1,10 @@
 import Joi from "joi";
 
-const objectId = Joi.string().hex().length(24);
+
 const httpUrl = Joi.string().trim().uri({ scheme: ["http", "https"] });
 
 export const postValidator = Joi.object({
-    type: Joi.string().valid("thought", "link", "confession", "meme").required(),
-    author: objectId.required(),
-    universityId: objectId.required(),
+    postType: Joi.string().valid("thought", "link", "confession", "meme").required(),
     text: Joi.string().trim().max(2000).required(),
     link: httpUrl.optional(),
     images: Joi.array()
@@ -17,3 +15,5 @@ export const postValidator = Joi.object({
         )
         .default([]),
 });
+
+export default postValidator;

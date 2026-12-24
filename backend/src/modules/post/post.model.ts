@@ -12,7 +12,7 @@ const imageSchema = new mongoose.Schema({
 })
 
 const postSchema = new mongoose.Schema({
-    type: {
+    postType: {
         type: String,
         enum: ["thought", "link", "confession", "meme"],
         required: true

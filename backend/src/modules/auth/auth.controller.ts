@@ -54,6 +54,6 @@ export const logoutUser = (req: Request, res: Response) => {
 export const getMe = (req: Request, res: Response) => {
     res.status(200).json({
         message: "You are authenticated",
-        userId: res.locals.userId,
+        userId: res.locals.userId
     });
 };
