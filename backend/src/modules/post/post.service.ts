@@ -39,3 +39,9 @@ export const gettingPosts = async (userId: string) => {
 
     return posts;
 }
+
+export const gettingSinglePost = async (postId: string) => {
+    const post = await Post.findById(postId);
+
+    return post;
+}

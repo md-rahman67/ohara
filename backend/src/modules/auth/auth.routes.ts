@@ -5,12 +5,12 @@ import { limiter } from "../../middleware/rateLimiter.js";
 
 const router = Router();
 
-router.post("/register", registerUser);
+router.post("/auth/register", registerUser);
 
-router.post("/login", limiter, loginUser);
+router.post("/auth/login", limiter, loginUser);
 
-router.post("/logout", logoutUser);
+router.post("/auth/logout", logoutUser);
 
-router.get("/me", protectRoute, getMe);
+router.get("/auth/me", protectRoute, getMe);
 
 export default router;

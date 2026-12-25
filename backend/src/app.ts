@@ -10,9 +10,9 @@ import postRoutes from './modules/post/post.routes.js';
 app.use(express.json());
 app.use(cookieParser());
 
-app.use('/api/auth', authRoutes);
-app.use('/api', universityRoutes);
-app.use('/api/posts', postRoutes);
+app.use('/api/v1', authRoutes);
+app.use('/api/v1', universityRoutes);
+app.use('/api/v1', postRoutes);
 
 
 

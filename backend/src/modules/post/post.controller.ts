@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { postValidator } from "./post.validator.js";
 import ExpressError from "../../utils/ExpressError.js";
-import { creatingPost, gettingPosts } from "./post.service.js";
+import { creatingPost, gettingPosts, gettingSinglePost } from "./post.service.js";
 
 export const createPost = async (req: Request, res: Response) => {
     const { error, value } = postValidator.validate(req.body);
@@ -33,4 +33,22 @@ export const getAllPosts = async (req: Request, res: Response) => {
     const posts = await gettingPosts(userId);
 
     res.status(200).json({ message: "Posts fetched successfully", posts: posts });
+}
+
+export const getSinglePost = async (req: Request<{ postId: string }>, res: Response) => {
+    const userId = res.locals.userId;
+
+    if (!userId) {
+        throw new ExpressError(401, "please login first to access this post");
+    }
+
+    const { postId } = req.params;
+
+    if (!postId) {
+        throw new ExpressError(404, "Post not found");
+    }
+
+    const post = await gettingSinglePost(postId);
+
+    res.status(200).json({ message: "single post  fetched Successfully", post: post });
 }
