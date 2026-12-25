@@ -40,8 +40,21 @@ export const gettingPosts = async (userId: string) => {
     return posts;
 }
 
-export const gettingSinglePost = async (postId: string) => {
-    const post = await Post.findById(postId);
+export const gettingSinglePost = async (postId: string, userId: string) => {
+    const user = await User.findById(userId);
+
+    if (!user) {
+        throw new ExpressError(404, "user not found, please login first");
+    }
+
+    const post = await Post.findById({
+        _id: postId,
+        universityId: user.universityId
+    });
+
+    if (!post) {
+        throw new ExpressError(404, "Post not found");
+    }
 
     return post;
 }

@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { postValidator } from "./post.validator.js";
 import ExpressError from "../../utils/ExpressError.js";
 import { creatingPost, gettingPosts, gettingSinglePost } from "./post.service.js";
+import mongoose from "mongoose";
 
 export const createPost = async (req: Request, res: Response) => {
     const { error, value } = postValidator.validate(req.body);
@@ -44,11 +45,11 @@ export const getSinglePost = async (req: Request<{ postId: string }>, res: Respo
 
     const { postId } = req.params;
 
-    if (!postId) {
-        throw new ExpressError(404, "Post not found");
+    if (!mongoose.Types.ObjectId.isValid(postId)) {
+        throw new ExpressError(400, "Invalid post ID");
     }
 
-    const post = await gettingSinglePost(postId);
+    const post = await gettingSinglePost(postId, userId);
 
     res.status(200).json({ message: "single post  fetched Successfully", post: post });
 }
