@@ -15,9 +15,15 @@ app.use('/api', universityRoutes);
 app.use('/api/posts', postRoutes);
 
 
+
 /** GET / returns the API welcome message. */
 app.get('/', (req, res) => {
     res.json({ message: 'welcome to OHARA' });
+});
+
+/** 404 - Route not found */
+app.use((req, res, next) => {
+    res.status(404).json({ message: 'Route not found' });
 });
 
 app.use(errorHandler);
