@@ -53,7 +53,8 @@ const postSchema = new mongoose.Schema({
         }
     },
     images: {
-        type: [imageSchema]
+        type: [imageSchema],
+        default: undefined,
     }
 }, { timestamps: true });
 

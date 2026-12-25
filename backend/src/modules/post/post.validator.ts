@@ -20,8 +20,7 @@ export const postValidator = Joi.object({
                     url: httpUrl.required(),
                 })
             )
-            .min(1)
-            .required(),
+            .min(1),
         otherwise: Joi.forbidden(),
     }),
 }).required().unknown(false);
