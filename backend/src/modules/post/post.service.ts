@@ -47,7 +47,7 @@ export const gettingSinglePost = async (postId: string, userId: string) => {
         throw new ExpressError(404, "user not found, please login first");
     }
 
-    const post = await Post.findById({
+    const post = await Post.findOne({
         _id: postId,
         universityId: user.universityId
     });
@@ -68,6 +68,7 @@ export const editPostService = async (postId: string, userId: string, value: any
 
     const post = await Post.findOne({
         _id: postId,
+        author: user._id,
         universityId: user.universityId,
     });
 
