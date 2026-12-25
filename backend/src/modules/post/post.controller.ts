@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { postValidator } from "./post.validator.js";
 import ExpressError from "../../utils/ExpressError.js";
-import { creatingPost } from "./post.service.js";
+import { creatingPost, gettingPosts } from "./post.service.js";
 
 export const createPost = async (req: Request, res: Response) => {
     const { error, value } = postValidator.validate(req.body);
@@ -18,7 +18,19 @@ export const createPost = async (req: Request, res: Response) => {
 
     const userId = res.locals.userId;
 
-    await creatingPost(postType, value, userId);
+    const newPost = await creatingPost(postType, value, userId);
 
-    res.status(201).json({ message: "Post created successfully" });
+    res.status(201).json({ message: "Post created successfully", post: newPost });
+}
+
+export const getAllPosts = async (req: Request, res: Response) => {
+    const userId = res.locals.userId;
+
+    if (!userId) {
+        throw new ExpressError(401, "please login first to access this campus Feed");
+    }
+
+    const posts = await gettingPosts(userId);
+
+    res.status(200).json({ message: "Posts fetched successfully", posts: posts });
 }

@@ -19,3 +19,23 @@ export const creatingPost = async (postType: string, value: any, userId: string)
 
     return post;
 }
+
+export const gettingPosts = async (userId: string) => {
+    const user = await User.findById(userId);
+
+    if (!user) {
+        throw new ExpressError(404, "user not found, please login first");
+    }
+
+    const university = await University.findById(user.universityId);
+
+    if (!university) {
+        throw new ExpressError(403, "This user has not joined any university yet");
+    }
+
+    const posts = await Post.find({
+        universityId: university._id
+    }).sort({ createdAt: -1 });
+
+    return posts;
+}
