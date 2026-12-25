@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { postValidator } from "./post.validator.js";
+import { postValidator, editPostValidator } from "./post.validator.js";
 import ExpressError from "../../utils/ExpressError.js";
-import { creatingPost, gettingPosts, gettingSinglePost } from "./post.service.js";
+import { creatingPost, gettingPosts, gettingSinglePost, editPostService } from "./post.service.js";
 import mongoose from "mongoose";
 
 export const createPost = async (req: Request, res: Response) => {
@@ -18,6 +18,10 @@ export const createPost = async (req: Request, res: Response) => {
     }
 
     const userId = res.locals.userId;
+
+    if (!userId) {
+        throw new ExpressError(401, "please login first to create a post");
+    }
 
     const newPost = await creatingPost(postType, value, userId);
 
@@ -53,3 +57,28 @@ export const getSinglePost = async (req: Request<{ postId: string }>, res: Respo
 
     res.status(200).json({ message: "single post  fetched Successfully", post: post });
 }
+
+export const editPost = async (req: Request<{ postId: string }>, res: Response) => {
+    const userId = res.locals.userId;
+
+    if (!userId) {
+        throw new ExpressError(401, "please login first to edit this post");
+    }
+
+    const { postId } = req.params;
+    const { error, value } = editPostValidator.validate(req.body);
+
+    if (error) {
+        throw new ExpressError(400, error.details[0]?.message || "Invalid input");
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(postId)) {
+        throw new ExpressError(400, "Invalid post ID");
+    }
+
+    // Add your edit PATCH logic here
+    const updatedPost = await editPostService(postId, userId, value);
+
+    res.status(200).json({ message: "Post Updated Successfully", post: updatedPost });
+
+};

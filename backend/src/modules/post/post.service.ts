@@ -58,3 +58,38 @@ export const gettingSinglePost = async (postId: string, userId: string) => {
 
     return post;
 }
+
+export const editPostService = async (postId: string, userId: string, value: any) => {
+    const user = await User.findById(userId);
+
+    if (!user) {
+        throw new ExpressError(404, "user not found, please login first");
+    }
+
+    const post = await Post.findOne({
+        _id: postId,
+        universityId: user.universityId,
+    });
+
+    if (!post) {
+        throw new ExpressError(404, "Post not found");
+    }
+
+    const { text, link } = value;
+
+    if (!text && !link) {
+        throw new ExpressError(400, "At least one of text or link is required");
+    }
+
+
+    if (["thought", "meme", "confession"].includes(post.postType)) {
+        post.text = text || post.text;
+    } else if (post.postType === "link") {
+        post.link = link || post.link;
+        post.text = text || post.text;
+    }
+
+    await post.save();
+
+    return post;
+}
