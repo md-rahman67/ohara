@@ -24,5 +24,5 @@ export const postValidator = Joi.object({
             .required(),
         otherwise: Joi.forbidden(),
     }),
-}).required();
+}).required().unknown(false); // Disallow unknown fields
 
