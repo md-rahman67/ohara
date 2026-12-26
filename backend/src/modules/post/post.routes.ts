@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { protectRoute } from "../../middleware/requireAuth.js";
-import { createPost, getAllPosts, getSinglePost, editPost, deletePost } from "./post.controller.js";
+import { createPost, getAllPosts, getSinglePost, editPost, deletePost, categoryFeed } from "./post.controller.js";
 
 const router = Router();
 
@@ -14,6 +14,11 @@ router.get("/posts/:postId", protectRoute, getSinglePost);
 router.patch("/posts/:postId", protectRoute, editPost);
 
 router.delete("/posts/:postId", protectRoute, deletePost);
+
+// get category feed endpoints:- down here
+
+router.get("/posts/category/:postType", protectRoute, categoryFeed);
+
 
 
 

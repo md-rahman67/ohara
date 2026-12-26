@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { postValidator, editPostValidator } from "./post.validator.js";
 import ExpressError from "../../utils/ExpressError.js";
-import { creatingPost, gettingPosts, gettingSinglePost, editPostService, deletePostService } from "./post.service.js";
+import { creatingPost, gettingPosts, gettingSinglePost, editPostService, deletePostService, categoryFeedService } from "./post.service.js";
 import mongoose from "mongoose";
 
 export const createPost = async (req: Request, res: Response) => {
@@ -98,4 +98,23 @@ export const deletePost = async (req: Request<{ postId: string }>, res: Response
     const deletedPost = await deletePostService(postId, userId);
 
     res.status(200).json({ message: "Post deleted successfully", deletedPost });
+}
+
+export const categoryFeed = async (req: Request<{ postType: string }>, res: Response) => {
+    const userId = res.locals.userId;
+    if (!userId) {
+        throw new ExpressError(401, "please login first to access this feed");
+    }
+
+    type PostType = "meme" | "thought" | "link" | "confession";
+
+    const { postType } = req.params;
+    if (!["meme", "link", "thought", "confession"].includes(postType)) {
+        throw new ExpressError(400, "you're trying to access invalid category");
+    }
+
+    const allPosts = await categoryFeedService(userId, postType as PostType);
+
+    res.status(200).json({ message: "post retrived", length: allPosts.length, allPosts });
+    ;
 }

@@ -3,6 +3,8 @@ import { User } from "../user/user.model.js";
 import { University } from "../university/university.model.js";
 import { Post } from "./post.model.js";
 
+type PostType = "meme" | "thought" | "link" | "confession";
+
 export const creatingPost = async (postType: string, value: any, userId: string) => {
 
     const user = await User.findById(userId);
@@ -117,4 +119,22 @@ export const deletePostService = async (postId: string, userId: string) => {
     }
 
     return post;
+}
+
+export const categoryFeedService = async (userId: string, postType: PostType) => {
+    const user = await User.findById(userId);
+    if (!user) {
+        throw new ExpressError(401, "please login first");
+    }
+
+    if (!user.universityId) {
+        throw new ExpressError(403, "Please register your university to access university feed");
+    }
+
+    const allPosts = await Post.find({
+        postType: postType,
+        universityId: user.universityId
+    });
+
+    return allPosts;
 }
