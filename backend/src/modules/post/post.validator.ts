@@ -28,4 +28,4 @@ export const postValidator = Joi.object({
 export const editPostValidator = Joi.object({
     text: Joi.string().trim().max(2000),
     link: httpUrl
-});
+}).min(1).unknown(false);

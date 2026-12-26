@@ -134,7 +134,7 @@ export const categoryFeedService = async (userId: string, postType: PostType) =>
     const allPosts = await Post.find({
         postType: postType,
         universityId: user.universityId
-    });
+    }).sort({ createdAt: -1 });
 
     return allPosts;
 }
