@@ -113,8 +113,10 @@ export const categoryFeed = async (req: Request<{ postType: string }>, res: Resp
         throw new ExpressError(400, "you're trying to access invalid category");
     }
 
-    const allPosts = await categoryFeedService(userId, postType as PostType);
+    const page: number = Number(req.query.page) || 1;
 
-    res.status(200).json({ message: "post retrived", length: allPosts.length, allPosts });
+    const allPosts = await categoryFeedService(userId, postType as PostType, page);
+
+    res.status(200).json({ message: "post Fetched", currentPage: allPosts.pagination.currentPage, limit: allPosts.pagination.limit, totalPosts: allPosts.pagination.totalPosts, hasNextPage: allPosts.pagination.hasNextPage, allPosts: allPosts.allPosts });
     ;
 }

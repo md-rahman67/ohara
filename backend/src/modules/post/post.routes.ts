@@ -16,7 +16,6 @@ router.patch("/posts/:postId", protectRoute, editPost);
 router.delete("/posts/:postId", protectRoute, deletePost);
 
 // get category feed endpoints:- down here
-
 router.get("/posts/category/:postType", protectRoute, categoryFeed);
 
 

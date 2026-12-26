@@ -121,7 +121,11 @@ export const deletePostService = async (postId: string, userId: string) => {
     return post;
 }
 
-export const categoryFeedService = async (userId: string, postType: PostType) => {
+export const categoryFeedService = async (
+    userId: string,
+    postType: PostType,
+    page: number
+) => {
     const user = await User.findById(userId);
     if (!user) {
         throw new ExpressError(401, "please login first");
@@ -131,10 +135,28 @@ export const categoryFeedService = async (userId: string, postType: PostType) =>
         throw new ExpressError(403, "Please register your university to access university feed");
     }
 
-    const allPosts = await Post.find({
+    const limit = 10;
+    const skip = (page - 1) * limit;
+
+    const filter = {
         postType: postType,
         universityId: user.universityId
-    }).sort({ createdAt: -1 });
+    };
 
-    return allPosts;
+    const totalPosts = await Post.countDocuments(filter);
+
+    const allPosts = await Post.find(filter)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit);
+
+    return {
+        allPosts,
+        pagination: {
+            currentPage: page,
+            limit,
+            totalPosts,
+            hasNextPage: page * limit < totalPosts
+        }
+    };
 }
