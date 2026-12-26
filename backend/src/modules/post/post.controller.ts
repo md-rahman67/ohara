@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { postValidator, editPostValidator } from "./post.validator.js";
 import ExpressError from "../../utils/ExpressError.js";
-import { creatingPost, gettingPosts, gettingSinglePost, editPostService } from "./post.service.js";
+import { creatingPost, gettingPosts, gettingSinglePost, editPostService, deletePostService } from "./post.service.js";
 import mongoose from "mongoose";
 
 export const createPost = async (req: Request, res: Response) => {
@@ -44,7 +44,7 @@ export const getSinglePost = async (req: Request<{ postId: string }>, res: Respo
     const userId = res.locals.userId;
 
     if (!userId) {
-        throw new ExpressError(401, "please login first to access this post");
+        throw new ExpressError(401, "please login first to perform this action");
     }
 
     const { postId } = req.params;
@@ -62,7 +62,7 @@ export const editPost = async (req: Request<{ postId: string }>, res: Response) 
     const userId = res.locals.userId;
 
     if (!userId) {
-        throw new ExpressError(401, "please login first to edit this post");
+        throw new ExpressError(401, "please login first to perform this action");
     }
 
     const { postId } = req.params;
@@ -80,5 +80,22 @@ export const editPost = async (req: Request<{ postId: string }>, res: Response) 
     const updatedPost = await editPostService(postId, userId, value);
 
     res.status(200).json({ message: "Post Updated Successfully", post: updatedPost });
-
 };
+
+export const deletePost = async (req: Request<{ postId: string }>, res: Response) => {
+    const userId = res.locals.userId;
+
+    if (!userId) {
+        throw new ExpressError(401, "please login first to perform this action")
+    }
+
+    const { postId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(postId)) {
+        throw new ExpressError(400, "Invalid post Id");
+    }
+
+    // Add your DELETE logic here...
+    const deletedPost = await deletePostService(postId, userId);
+
+    res.status(200).json({ message: "Post deleted successfully", deletedPost });
+}

@@ -94,3 +94,27 @@ export const editPostService = async (postId: string, userId: string, value: any
 
     return post;
 }
+
+export const deletePostService = async (postId: string, userId: string) => {
+    const user = await User.findById(userId);
+
+    if (!user) {
+        throw new ExpressError(404, "user not found, Please login first");
+    }
+
+    if (!user.universityId) {
+        throw new ExpressError(403, "This user has not joined any university yet");
+    }
+
+    const post = await Post.findOneAndDelete({
+        _id: postId,
+        author: user._id,
+        universityId: user.universityId
+    });
+
+    if (!post) {
+        throw new ExpressError(404, "no post was found");
+    }
+
+    return post;
+}
