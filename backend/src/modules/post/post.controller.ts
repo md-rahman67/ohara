@@ -34,10 +34,12 @@ export const getAllPosts = async (req: Request, res: Response) => {
     if (!userId) {
         throw new ExpressError(401, "please login first to access this campus Feed");
     }
+    const page: number = Number(req.query.page) || 1;
 
-    const posts = await gettingPosts(userId);
+    const allPosts = await gettingPosts(userId, page);
 
-    res.status(200).json({ message: "Posts fetched successfully", posts: posts });
+
+    res.status(200).json({ message: "post Fetched", currentPage: allPosts.pagination.currentPage, limit: allPosts.pagination.limit, totalPosts: allPosts.pagination.totalPosts, hasNextPage: allPosts.pagination.hasNextPage, allPosts: allPosts.allPosts });
 }
 
 export const getSinglePost = async (req: Request<{ postId: string }>, res: Response) => {
@@ -118,5 +120,4 @@ export const categoryFeed = async (req: Request<{ postType: string }>, res: Resp
     const allPosts = await categoryFeedService(userId, postType as PostType, page);
 
     res.status(200).json({ message: "post Fetched", currentPage: allPosts.pagination.currentPage, limit: allPosts.pagination.limit, totalPosts: allPosts.pagination.totalPosts, hasNextPage: allPosts.pagination.hasNextPage, allPosts: allPosts.allPosts });
-    ;
 }
