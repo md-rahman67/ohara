@@ -5,9 +5,19 @@ body:
   type: json
   content: "{\r
 
-    \    \"postType\": \"thought\",\r
+    \    \"postType\": \"meme\",\r
 
-    \    \"text\": \"{{testText}}\"\r
+    \    \"text\": \"{{testText}}\",\r
+
+    \    \"images\": [\r
+
+    \        {\r
+
+    \            \"url\": \"https://i.pinimg.com/736x/61/13/68/611368a492c2c54685e6f63023fc5082.jpg\"\r
+
+    \        }\r
+
+    \    ]\r
 
     }"
 scripts:
@@ -21,7 +31,7 @@ scripts:
     code: |-
       pm.variables.set(
           "testText",
-          `Pagination test post ${pm.info.iteration + 1}`
+          `Meme test post ${pm.info.iteration + 1}`
       )
     language: text/javascript
 order: 1000

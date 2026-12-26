@@ -1,0 +1,4 @@
+name: Git Local
+values:
+  - key: baseUrl
+    value: ''

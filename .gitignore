@@ -2,3 +2,4 @@
 dist/
 backend/.env
 output/
+.postman/
