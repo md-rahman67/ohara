@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"taj\",\r
+
+    \  \"email\": \"taj@example.com\",\r
+
+    \  \"password\": \"tajtaj@12345\",\r
+
+    \  \"universityId\": \"6b27ca76914c905911cc3db5\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200 or 201", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"postType\": \"thought\",\r
+
+    \    \"text\": \"{{testText}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200 or 201", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      pm.variables.set(
+          "testText",
+          `Pagination test post ${pm.info.iteration + 1}`
+      )
+    language: text/javascript
+order: 1000

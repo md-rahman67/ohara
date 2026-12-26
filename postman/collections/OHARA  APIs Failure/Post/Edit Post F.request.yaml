@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/:postId"
+method: PATCH
+pathVariables:
+  postId: 6b2fa8652ac0ea748ef83503
+body:
+  type: json
+  content: "{\r
+
+    \    \"text\": \"Updated Github Profile Link\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 4xx", function () {
+        pm.expect(pm.response.code).to.be.within(400, 499);
+      });
+    language: text/javascript
+order: 1000
