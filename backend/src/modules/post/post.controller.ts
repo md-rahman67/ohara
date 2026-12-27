@@ -40,6 +40,10 @@ export const getAllPosts = async (req: Request, res: Response) => {
 
     const page: number = Number(req.query.page) || 1;
 
+    if (typeof page !== "number" || page < 1) {
+        throw new ExpressError(400, "Invalid page number");
+    }
+
     const allPosts = await gettingPosts(userId, page);
 
 
