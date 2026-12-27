@@ -33,6 +33,12 @@ The backend uses Express, TypeScript, and MongoDB. Code is grouped by feature in
 
 The API uses the `/api/v1` prefix. Main routes include `/auth/register`, `/auth/login`, `/auth/me`, `/universities`, and `/posts`. Protected routes need the login cookie.
 
+## Try the API with Postman
+
+The `postman/collections/OHARA APIs` folder contains requests for successful and failed API calls. The success collection covers signing up, logging in, universities, posts, and feeds. The failure collection checks how the API responds to invalid requests.
+
+In Postman, choose the `Local` environment and fill in `baseUrl` and the university IDs. Start the backend, then try the success requests. Log in first before sending requests that need authentication. Try the failure requests to see the error responses.
+
 ## Next
 
 The React frontend is planned. Students will choose a university during signup, then use their campus feed to share notes and resource links. File uploads can come later.
