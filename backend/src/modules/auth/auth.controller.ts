@@ -42,7 +42,12 @@ export const loginUser = async (req: Request, res: Response) => {
 /** POST /api/auth/logout clears the token cookie. */
 export const logoutUser = (req: Request, res: Response) => {
     try {
-        res.clearCookie("token");
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/"
+        });
         res.status(200).json({ message: "User logged out successfully" });
     } catch (err) {
         console.error(err);

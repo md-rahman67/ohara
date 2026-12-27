@@ -38,7 +38,7 @@ export const getAllPosts = async (req: Request, res: Response) => {
         throw new ExpressError(401, "please login first to access this campus Feed");
     }
 
-    const page: number = Math.max(1, Number(req.query.page)) || 1;
+    const page: number = Number(req.query.page) || 1;
 
     const allPosts = await gettingPosts(userId, page);
 
@@ -127,7 +127,7 @@ export const categoryFeed = async (req: Request<{ postType: string }>, res: Resp
         throw new ExpressError(400, "you're trying to access invalid category");
     }
 
-    const page: number = Math.max(1, Math.floor(Number(req.query.page))) || 1;
+    const page: number = Number(req.query.page) || 1;
 
     const allPosts = await categoryFeedService(userId, postType as PostType, page);
 

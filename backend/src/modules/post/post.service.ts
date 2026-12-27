@@ -13,6 +13,10 @@ export const creatingPost = async (postType: string, value: any, userId: string)
         throw new ExpressError(404, "User not found");
     }
 
+    if (!user.universityId) {
+        throw new ExpressError(403, "please register yourself to your university to create posts");
+    }
+
     const post = await Post.create({
         ...value,
         author: user._id,
@@ -29,14 +33,14 @@ export const gettingPosts = async (userId: string, page: number) => {
         throw new ExpressError(404, "user not found, please login first");
     }
 
+    if (!user.universityId) {
+        throw new ExpressError(403, "Please register your university to access university feed");
+    }
+
     const university = await University.findById(user.universityId);
 
     if (!university) {
         throw new ExpressError(403, "This user has not joined any university yet");
-    }
-
-    if (!user.universityId) {
-        throw new ExpressError(403, "Please register your university to access university feed");
     }
 
     const limit = 10;
