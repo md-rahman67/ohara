@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/:postId"
+method: DELETE
+pathVariables:
+  postId: 6b314805ce5ec796dc76f410
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Post should be deleted successfully", function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+    language: text/javascript
+order: 4000

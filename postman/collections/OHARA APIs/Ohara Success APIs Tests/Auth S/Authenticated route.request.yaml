@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("user is authenticated", ()=> {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/:postId"
+method: PATCH
+pathVariables:
+  postId: 6b314805ce5ec796dc76f410
+body:
+  type: json
+  content: "{\r
+
+    \    \"text\": \"Brave reposters\",\r
+
+    \    \"link\": \"https://github.com/md-rahman67/ohara\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("FAILED edit post", ()=> {
+          pm.expect(pm.response.code).to.be.within(400, 499);
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: "// {\r
+
+    //     \"email\": \"{{stdAEmail}}\",\r
+
+    //     \"password\": \"{{stdAPass}}\"\r
+
+    // }\r
+
+    \r
+
+    {\r
+
+    \    \"email\": \"{{stdBEmail}}\",\r
+
+    \    \"password\": \"{{stdBPass}}\"\r
+
+    }\r
+
+    \r
+
+    // {\r
+
+    //     \"email\": \"taj@example.com\",\r
+
+    //     \"password\": \"tajtaj@12345\"\r
+
+    // }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("user logged in successfully", ()=>{
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 2000

@@ -2,5 +2,16 @@ name: Local
 values:
   - key: baseUrl
     value: ""
-  - key: universityId
+  - key: universityIdA
     value: ""
+  - key: stdAEmail
+    value: ""
+  - key: stdAPass
+    value: ""
+  - key: stdBEmail
+    value: ""
+  - key: stdBPass
+    value: ""
+  - key: universityIdB
+    value: ""
+color: 120

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/category/:postType?page=1"
+method: GET
+queryParams:
+  page: "1"
+pathVariables:
+  postType: link
+order: 2000

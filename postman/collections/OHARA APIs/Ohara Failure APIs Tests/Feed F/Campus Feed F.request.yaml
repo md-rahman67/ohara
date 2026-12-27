@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/?page=abc"
+method: GET
+queryParams:
+  page: abc
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("FAILED Campus feed", ()=> {
+          pm.expect(pm.response.code).to.be.within(400, 499);
+      });
+    language: text/javascript
+order: 1000

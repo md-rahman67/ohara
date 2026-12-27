@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/:postId"
+method: GET
+pathVariables:
+  postId: 6b3147c9ce5ec796dc76f40f
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("getting single post FAILED", ()=>{
+          pm.expect(pm.response.code).to.within(400, 499);
+      })
+    language: text/javascript
+order: 2000

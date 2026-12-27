@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/logout"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("user logout successfully", ()=> {
+          pm.expect(pm.response.code).to.be.eql(200);
+      });
+    language: text/javascript
+order: 1000

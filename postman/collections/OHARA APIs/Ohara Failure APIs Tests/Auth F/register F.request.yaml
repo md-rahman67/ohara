@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Stduent A\",\r
+
+    \    \"email\": \"invalidEmail\",\r
+
+    \    \"password\": \"abc\",\r
+
+    \    \"universityId\": \"wrongId\"\r
+
+    \r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("user registered failed", function () {
+          pm.expect(pm.response.code).to.be.within(400, 499);
+      });
+    language: text/javascript
+order: 1000

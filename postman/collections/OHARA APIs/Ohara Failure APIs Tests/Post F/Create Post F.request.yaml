@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"postType\": \"meme\",\r
+
+    \    \"images\": [{\r
+
+    \        \"url\": \"https://i.pinimg.com/originals/44/f3/af/44f3af3d268f26a23cdbec2a2d2fd61e.jpg?nii=t\"\r
+
+    \    },\r
+
+    \    {\"url\": \"https://i.pinimg.com/originals/44/f3/af/44f3af3d268f26a23cdbec2a2d2fd61e.jpg?nii=t\"},\r
+
+    \    {\"url\": \"https://i.pinimg.com/originals/44/f3/af/44f3af3d268f26a23cdbec2a2d2fd61e.jpg?nii=t\"}\r
+
+    \    ]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("post creation FAILED", ()=> {
+          pm.expect(pm.response.code).to.within(400, 499);
+      });
+    language: text/javascript
+order: 1000

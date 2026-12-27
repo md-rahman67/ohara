@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Student B\",\r
+
+    \    \"email\": \"{{stdBEmail}}\",\r
+
+    \    \"password\": \"{{stdBPass}}\",\r
+
+    \    \"universityId\": \"{{universityIdA}}\"\r
+
+    \r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("User created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+    language: text/javascript
+order: 1000

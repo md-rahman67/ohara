@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/posts/"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"postType\": \"link\",\r
+
+    \    \"text\": \"link of the Day {{n}}\",\r
+
+    \    \"link\": \"https://www.reddit.com/r/cscareers/comments/1rt99q3/how_do_i_become_a_truly_good_backend_engineer_not/\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("postc reated Successfully", ()=> {
+          pm.expect(pm.response.code).to.eql(201);
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: pm.variables.set("n", pm.info.iteration + 1);
+    language: text/javascript
+order: 1000
