@@ -10,5 +10,9 @@ export const limiter = rateLimit({
     // Use IP address as the key
     skipSuccessfulRequests: true, // Skip successful requests
     legacyHeaders: true, // Enable the `X-RateLimit-*` headers
-    message: "Too many requests from this IP, please try again after 15 minutes"
+    message: {
+        message: "Too many requests from this IP, please try again after 15 minutes",
+        status: "error",
+        statusCode: 429
+    }
 });
