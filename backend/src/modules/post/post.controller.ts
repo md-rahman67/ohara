@@ -70,6 +70,7 @@ export const getSinglePost = async (req: Request<{ postId: string }>, res: Respo
         throw new ExpressError(400, "Invalid post ID");
     }
 
+
     const post = await gettingSinglePost(postId, userId);
 
     const isMine: boolean = post.author.toString() === userId;
