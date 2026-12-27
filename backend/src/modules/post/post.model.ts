@@ -58,6 +58,15 @@ const postSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
+postSchema.set("toJSON", {
+    transform: (_doc, ret) => {
+        if (ret.postType === "confession") {
+            delete (ret as { author?: unknown }).author;
+        }
+        return ret;
+    }
+})
+
 postSchema.index({ universityId: 1, createdAt: -1 });
 
 export const Post = mongoose.model('Post', postSchema);

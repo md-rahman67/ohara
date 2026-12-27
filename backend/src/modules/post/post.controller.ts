@@ -4,6 +4,7 @@ import ExpressError from "../../utils/ExpressError.js";
 import { creatingPost, gettingPosts, gettingSinglePost, editPostService, deletePostService, categoryFeedService } from "./post.service.js";
 import mongoose from "mongoose";
 
+// Create Posts--------------------------------------------------------------------------
 export const createPost = async (req: Request, res: Response) => {
     const { error, value } = postValidator.validate(req.body);
 
@@ -28,6 +29,8 @@ export const createPost = async (req: Request, res: Response) => {
     res.status(201).json({ message: "Post created successfully", post: newPost });
 }
 
+// Get ALl Posts--------------------------------------------------------------------------
+
 export const getAllPosts = async (req: Request, res: Response) => {
     const userId = res.locals.userId;
 
@@ -42,6 +45,7 @@ export const getAllPosts = async (req: Request, res: Response) => {
     res.status(200).json({ message: "post Fetched", currentPage: allPosts.pagination.currentPage, limit: allPosts.pagination.limit, totalPosts: allPosts.pagination.totalPosts, hasNextPage: allPosts.pagination.hasNextPage, allPosts: allPosts.allPosts });
 }
 
+// Get single Post--------------------------------------------------------------------------
 export const getSinglePost = async (req: Request<{ postId: string }>, res: Response) => {
     const userId = res.locals.userId;
 
@@ -60,6 +64,7 @@ export const getSinglePost = async (req: Request<{ postId: string }>, res: Respo
     res.status(200).json({ message: "single post  fetched Successfully", post: post });
 }
 
+// Edit Post--------------------------------------------------------------------------
 export const editPost = async (req: Request<{ postId: string }>, res: Response) => {
     const userId = res.locals.userId;
 
@@ -81,9 +86,14 @@ export const editPost = async (req: Request<{ postId: string }>, res: Response) 
     // Add your edit PATCH logic here
     const updatedPost = await editPostService(postId, userId, value);
 
-    res.status(200).json({ message: "Post Updated Successfully", post: updatedPost });
+
+    res.status(200).json({
+        message: "Post Updated Successfully",
+        post: updatedPost
+    });
 };
 
+// Delete Post--------------------------------------------------------------------------
 export const deletePost = async (req: Request<{ postId: string }>, res: Response) => {
     const userId = res.locals.userId;
 
@@ -102,6 +112,7 @@ export const deletePost = async (req: Request<{ postId: string }>, res: Response
     res.status(200).json({ message: "Post deleted successfully", deletedPost });
 }
 
+// Get categorised Posts--------------------------------------------------------------------------
 export const categoryFeed = async (req: Request<{ postType: string }>, res: Response) => {
     const userId = res.locals.userId;
     if (!userId) {
