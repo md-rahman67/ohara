@@ -46,8 +46,14 @@ export const getAllPosts = async (req: Request, res: Response) => {
 
     const allPosts = await gettingPosts(userId, page);
 
-
-    res.status(200).json({ message: "post Fetched", currentPage: allPosts.pagination.currentPage, limit: allPosts.pagination.limit, totalPosts: allPosts.pagination.totalPosts, hasNextPage: allPosts.pagination.hasNextPage, allPosts: allPosts.allPosts });
+    res.status(200).json({
+        message: "post Fetched",
+        currentPage: allPosts.pagination.currentPage,
+        limit: allPosts.pagination.limit,
+        totalPosts: allPosts.pagination.totalPosts,
+        hasNextPage: allPosts.pagination.hasNextPage,
+        allPosts: allPosts.allPosts
+    });
 }
 
 // Get single Post--------------------------------------------------------------------------
@@ -66,7 +72,9 @@ export const getSinglePost = async (req: Request<{ postId: string }>, res: Respo
 
     const post = await gettingSinglePost(postId, userId);
 
-    res.status(200).json({ message: "single post  fetched Successfully", post: post });
+    const isMine: boolean = post.author.toString() === userId;
+
+    res.status(200).json({ message: "single post  fetched Successfully", post: post, isMine });
 }
 
 // Edit Post--------------------------------------------------------------------------
@@ -90,7 +98,6 @@ export const editPost = async (req: Request<{ postId: string }>, res: Response) 
 
     // Add your edit PATCH logic here
     const updatedPost = await editPostService(postId, userId, value);
-
 
     res.status(200).json({
         message: "Post Updated Successfully",
