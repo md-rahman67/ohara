@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import ExpressError from "../../utils/ExpressError.js";
 import { registerSchema, loginSchema } from "./auth.validator.js";
 import { createUser, authenticateUser } from "./auth.service.js";
+import { User } from "../user/user.model.js";
 
 /** POST /api/auth/register creates a user with a hashed password. */
 export const registerUser = async (req: Request, res: Response) => {
@@ -40,7 +41,7 @@ export const loginUser = async (req: Request, res: Response) => {
 };
 
 /** POST /api/auth/logout clears the token cookie. */
-export const logoutUser = (req: Request, res: Response) => {
+export const logoutUser = async (req: Request, res: Response) => {
     try {
         res.clearCookie("token", {
             httpOnly: true,

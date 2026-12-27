@@ -9,7 +9,7 @@ router.post("/auth/register", registerUser);
 
 router.post("/auth/login", limiter, loginUser);
 
-router.post("/auth/logout", logoutUser);
+router.post("/auth/logout", protectRoute, logoutUser);
 
 router.get("/auth/me", protectRoute, getMe);
 
