@@ -1,47 +1,40 @@
 # Ohara (in progress)
 
-Ohara is a **practice project** built to learn backend development. The goal is a private feed for each university where students can ask questions and share notes, past exam papers, and useful links.
+Ohara is a practice project for learning backend development. It is a community for university students to share campus posts, useful links, questions, and memes. A student's university is saved with their account so the feed can show posts from their campus.
 
-The backend currently supports registration, login, logout, and a protected `/api/auth/me` route. Login uses an HTTP-only cookie and is rate-limited.
+## What works now
 
-Auth code lives in [backend/src/modules/auth](backend/src/modules/auth). For registration and login, the route calls a controller to validate the request. The controller calls the service to look up users, hash or check passwords, and issue login tokens. The controller then sends the HTTP response.
+- Register with a name, email, password, and university ID.
+- Log in and log out using a secure HTTP-only cookie.
+- Browse universities and open a university by its ID.
+- Create, read, edit, delete, and filter campus posts. Only the post's author can edit or delete it.
+- Slow down repeated failed login attempts with rate limiting.
 
-## 📁 Planned project structure
+The backend uses Express, TypeScript, and MongoDB. Code is grouped by feature in `backend/src/modules`. Routes receive requests, controllers check them and send responses, and services handle the main work.
 
- The campus feed will show posts for the university saved on the signed-in user's account.
+## Run the backend
 
-```text
-📁 ohara/
-├── 📁 backend/src/
-│   ├── app.ts                       # Express app and routes
-│   ├── server.ts                    # Start the API
-│   ├── 📁 config/                   # Database connection
-│   ├── 📁 middleware/               # Auth guard, rate limiting, errors
-│   ├── 📁 utils/                    # Shared API error class
-│   └── 📁 modules/
-│       ├── 📁 auth/                 # Accounts, login and sessions
-│       │   ├── auth.routes.ts
-│       │   ├── auth.controller.ts
-│       │   ├── auth.service.ts
-│       │   └── auth.validator.ts
-│       ├── 📁 user/                 # User model
-│       │   └── user.model.ts        # Planned: store the selected universityId
-│       ├── 📁 universities/         # Planned: registration dropdown options
-│       │   ├── university.routes.ts 
-│       │   ├── university.controller.ts
-│       │   ├── university.service.ts  
-│       │   └── university.model.ts 
-│       ├── 📁 posts/                # Next: campus feed, questions and links
-│       └── 📁 attachments/          # Later: PDFs, photos and videos
-<!-- ├── 📁 frontend/src/                 # Planned React + TypeScript app
-│   ├── 📁 features/
-│   │   ├── 📁 auth/                 # Sign up with a university dropdown
-│   │   └── 📁 feed/                 # Read and write campus posts
-│   ├── 📁 components/               # Shared UI
-│   └── 📁 api/                      # Calls to the backend -->
-└── 📁 vision/                        # Project diagram
-```
+1. Install Node.js and start MongoDB.
+2. Create `backend/.env` with your MongoDB address and a private JWT secret:
 
-In the planned feed, students can post a Drive link to notes or a past paper, or share a Telegram group. Direct uploads come later.
+   ```env
+   MONGO_URL=mongodb://localhost:27017/ohara
+   JWT_SECRET=replace-this-with-a-private-secret
+   PORT=5000
+   ```
 
-[Download the diagram (PDF)](vision/ohara-structure.pdf) · [View the image (PNG)](vision/ohara-structure.png)
+3. From the project folder, run:
+
+   ```sh
+   cd backend
+   npm ci
+   npm run dev
+   ```
+
+The API uses the `/api/v1` prefix. Main routes include `/auth/register`, `/auth/login`, `/auth/me`, `/universities`, and `/posts`. Protected routes need the login cookie.
+
+## Next
+
+The React frontend is planned. Students will choose a university during signup, then use their campus feed to share notes and resource links. File uploads can come later.
+
+[See the planned project structure (PNG)](vision/ohara-structure.png) · [Download the structure (PDF)](vision/ohara-structure.pdf)
