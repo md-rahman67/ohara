@@ -101,6 +101,9 @@ export const editPostService = async (postId: string, userId: string, value: any
 
 
     if (["thought", "meme", "confession"].includes(post.postType)) {
+        if (link) {
+            throw new ExpressError(400, "you're trying edit Invalid field");
+        }
         post.text = text || post.text;
     } else if (post.postType === "link") {
         post.link = link || post.link;
