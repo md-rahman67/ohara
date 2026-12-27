@@ -5,8 +5,9 @@ const httpUrl = Joi.string().trim().uri({ scheme: ["http", "https"] });
 
 export const postValidator = Joi.object({
     postType: Joi.string().valid("thought", "link", "confession", "meme").required(),
+
     text: Joi.string().trim().max(2000).when("postType", {
-        is: Joi.valid("confession", "thought"),
+        is: Joi.valid("confession", "thought", "link"),
         then: Joi.required(),
         otherwise: Joi.allow("")
     }),
@@ -30,6 +31,6 @@ export const postValidator = Joi.object({
 }).required().unknown(false);
 
 export const editPostValidator = Joi.object({
-    text: Joi.string().trim().max(2000),
+    text: Joi.string().trim().min(1).max(2000),
     link: httpUrl
 }).min(1).required().unknown(false);

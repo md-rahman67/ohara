@@ -35,6 +35,10 @@ export const gettingPosts = async (userId: string, page: number) => {
         throw new ExpressError(403, "This user has not joined any university yet");
     }
 
+    if (!user.universityId) {
+        throw new ExpressError(403, "Please register your university to access university feed");
+    }
+
     const limit = 10;
     const skip = (page - 1) * limit;
 
