@@ -10,7 +10,7 @@ Ohara is a practice project for learning backend development. It is a community 
 - Create, read, edit, delete, and filter campus posts. Only the post's author can edit or delete it.
 - Slow down repeated failed login attempts with rate limiting.
 
-The backend uses Express, TypeScript, and MongoDB. Code is grouped by feature in `backend/src/modules`. Routes receive requests, controllers check them and send responses, and services handle the main work.
+The backend uses Express, TypeScript, and MongoDB. Code is grouped by feature in `backend/src/modules` [modules](backend/src/modules). Routes receive requests, controllers check them and send responses, and services handle the main work.
 
 ## Run the backend
 
@@ -27,7 +27,6 @@ The backend uses Express, TypeScript, and MongoDB. Code is grouped by feature in
 
    ```sh
    cd backend
-   npm ci
    npm run dev
    ```
 
@@ -35,7 +34,7 @@ The API uses the `/api/v1` prefix. Main routes include `/auth/register`, `/auth/
 
 ## Try the API with Postman
 
-The `postman/collections/OHARA APIs` folder contains requests for successful and failed API calls. The success collection covers signing up, logging in, universities, posts, and feeds. The failure collection checks how the API responds to invalid requests.
+The `postman/collections/OHARA APIs` [Ohara APIs](postman/collections/OHARA%20APIs) folder contains requests for successful and failed API calls. The success collection covers signing up, logging in, universities, posts, and feeds. The failure collection checks how the API responds to invalid requests.
 
 In Postman, choose the `Local` environment and fill in `baseUrl` and the university IDs. Start the backend, then try the success requests. Log in first before sending requests that need authentication. Try the failure requests to see the error responses.
 
