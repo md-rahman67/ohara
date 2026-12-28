@@ -1,5 +1,22 @@
+import { Routes, Route } from "react-router-dom"
+import Register from "./pages/Register"
+
+
 function App() {
-  return <main className="min-h-screen" />
+  return (
+    <>
+      <Routes>
+
+        <Route path="/register"
+          element={
+            <Register />
+          }
+        />
+
+
+      </Routes>
+    </>
+  )
 }
 
 export default App
