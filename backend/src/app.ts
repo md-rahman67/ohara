@@ -1,11 +1,24 @@
 import express from 'express';
+import cors, { type CorsOptions } from 'cors';
 import cookieParser from 'cookie-parser';
-const app = express();
 import errorHandler from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import universityRoutes from './modules/university/university.routes.js';
 import postRoutes from './modules/post/post.routes.js';
 
+const app = express();
+
+// cors Config
+const corsOptions: CorsOptions = {
+    origin: "http://localhost:5173",
+    credentials: true
+};
+
+//cors middleware
+app.use(cors(corsOptions));
+
+
+// Global middlewares
 // app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
