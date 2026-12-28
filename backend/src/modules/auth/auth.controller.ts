@@ -57,9 +57,11 @@ export const logoutUser = async (req: Request, res: Response) => {
 }
 
 /** GET /api/auth/me returns the authenticated user's ID. */
-export const getMe = (req: Request, res: Response) => {
+export const getMe = async (req: Request, res: Response) => {
+    const userId = res.locals.userId;
+    const user = await User.findById(userId);
     res.status(200).json({
         message: "You are authenticated",
-        userId: res.locals.userId
+        user
     });
 };
