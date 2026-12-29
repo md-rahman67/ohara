@@ -3,6 +3,7 @@ import Register from "./pages/Register"
 import { useEffect, useState } from "react"
 import Error from "./components/notifications/error";
 import Success from "./components/notifications/success";
+import Login from "./pages/Login";
 
 
 function App() {
@@ -33,6 +34,10 @@ function App() {
             <Register setError={setError} setSuccess={setSuccess} />
           }
         />
+
+        <Route path="/login" element={
+          <Login />
+        } />
 
       </Routes>
     </>
