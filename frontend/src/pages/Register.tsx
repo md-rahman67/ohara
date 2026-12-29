@@ -23,7 +23,12 @@ interface Formdata {
     password: string
 }
 
-export default function Register() {
+interface RegisterProps {
+    setError: (message: string | null) => void;
+    setSuccess: (message: string | null) => void;
+}
+
+export default function Register({ setError, setSuccess }: RegisterProps) {
     const outlinedPasswordId = React.useId();
     const [showPassword, setShowPassword] = React.useState(false);
 
@@ -66,8 +71,11 @@ export default function Register() {
         });
     };
 
+    let result: any;
     const handleSignupSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setError(null);
+        setSuccess(null);
 
         try {
             const response = await fetch(`${API_URL}/auth/register`, {
@@ -78,12 +86,14 @@ export default function Register() {
                 body: JSON.stringify(formdata),
             });
 
-            const result = await response.json();
+            result = await response.json();
             console.log(result);
 
             if (!response.ok) {
                 throw new Error(result.message || 'Failed to register');
             }
+
+            setSuccess(result.message || 'Account created successfully');
 
             console.log({
                 result: result
@@ -98,6 +108,7 @@ export default function Register() {
 
         } catch (error) {
             console.error('Error during registration:', error);
+            setSuccess(result.message || 'Failed to register');
         }
     }
 
