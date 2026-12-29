@@ -1,3 +1,4 @@
+import API_URL from "../services/api";
 import { Box, Paper, Typography, Button, TextField } from "@mui/material"
 import { useState } from "react";
 
@@ -40,6 +41,35 @@ export default function Login() {
             ...formData,
             [name]: value
         })
+    };
+
+    let result: any;
+    const handleLoginSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        try {
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+            result = await response.json();
+            console.log(result);
+
+            if (!response.ok) {
+                throw new Error(result.message || 'Failed to Login');
+            }
+
+            setFormData({
+                email: '',
+                password: ''
+            });
+
+        } catch (error) {
+            console.log("error: ", error);
+        }
     }
 
     return (
@@ -106,7 +136,7 @@ export default function Login() {
 
                     <Box
                         component='form'
-
+                        onSubmit={handleLoginSubmit}
                         sx={{
                             mt: 2,
                             display: "flex",
