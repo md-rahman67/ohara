@@ -1,4 +1,5 @@
 import { Box, Paper, Typography, Button, TextField } from "@mui/material"
+import { useState } from "react";
 
 import * as React from 'react';
 import IconButton from '@mui/material/IconButton';
@@ -9,7 +10,10 @@ import FormControl from '@mui/material/FormControl';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 
-
+interface LoginForm {
+    email: string;
+    password: string
+};
 export default function Login() {
     const outlinedPasswordId = React.useId();
     const [showPassword, setShowPassword] = React.useState(false);
@@ -23,6 +27,21 @@ export default function Login() {
     const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
     };
+
+    const [formData, setFormData] = useState<LoginForm>({
+        email: '',
+        password: ''
+    });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+
+        setFormData({
+            ...formData,
+            [name]: value
+        })
+    }
+
     return (
         <>
             <Box
@@ -102,8 +121,8 @@ export default function Login() {
                             name='email'
                             type='email'
                             placeholder='Enter your email address'
-                            // value={formdata.email}
-                            // onChange={handleChange}
+                            value={formData.email}
+                            onChange={handleChange}
                             fullWidth
                             required
                             sx={{
@@ -117,8 +136,8 @@ export default function Login() {
                                 id={`${outlinedPasswordId}-input`}
                                 name='password'
                                 placeholder='Make a strong password'
-                                // value={formdata.password}
-                                // onChange={handleChange}
+                                value={formData.password}
+                                onChange={handleChange}
                                 fullWidth
                                 required
                                 sx={{
