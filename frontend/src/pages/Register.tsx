@@ -2,23 +2,104 @@ import { Box, Paper, TextField, Button, Autocomplete, Typography } from '@mui/ma
 import { useState, useEffect } from 'react';
 import API_URL from '../services/api';
 
+import * as React from 'react';
+import IconButton from '@mui/material/IconButton';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import InputLabel from '@mui/material/InputLabel';
+import InputAdornment from '@mui/material/InputAdornment';
+import FormControl from '@mui/material/FormControl';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
+
 interface University {
     _id: string;
     uniName: string;
 };
 
+interface Formdata {
+    name: string;
+    email: string;
+    universityId: string;
+    password: string
+}
+
 export default function Register() {
+    const outlinedPasswordId = React.useId();
+    const [showPassword, setShowPassword] = React.useState(false);
+
+    const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+    const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+    };
+
+    const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+    };
+
+
     const [university, setUniversity] = useState<University[]>([]);
+    const [formdata, setFormData] = useState<Formdata>({
+        name: '',
+        email: '',
+        universityId: '',
+        password: ''
+    });
 
     useEffect(() => {
         const fetchUnis = async () => {
             const response = await fetch(`${API_URL}/universities`);
             const data = await response.json();
             setUniversity(data.data);
+            console.log(formdata);
         };
 
         fetchUnis();
     }, []);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+
+        setFormData({
+            ...formdata,
+            [name]: value,
+        });
+    };
+
+    const handleSignupSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        try {
+            const response = await fetch(`${API_URL}/auth/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formdata),
+            });
+
+            const result = await response.json();
+            console.log(result);
+
+            if (!response.ok) {
+                throw new Error(result.message || 'Failed to register');
+            }
+
+            console.log({
+                result: result
+            });
+
+            setFormData({
+                name: '',
+                email: '',
+                universityId: '',
+                password: ''
+            });
+
+        } catch (error) {
+            console.error('Error during registration:', error);
+        }
+    }
 
     return (
         <Box
@@ -83,7 +164,8 @@ export default function Register() {
 
                 <Box
                     component='form'
-                    onSubmit={(event) => event.preventDefault()}
+
+                    onSubmit={handleSignupSubmit}
                     sx={{
                         display: 'flex',
                         flexDirection: 'column',
@@ -91,8 +173,11 @@ export default function Register() {
                     }}
                 >
                     <TextField
-                        label='Full Name'
+                        label='Name'
+                        name='name'
                         placeholder='Enter your Full name'
+                        value={formdata.name}
+                        onChange={handleChange}
                         fullWidth
                         required
                         sx={{
@@ -102,7 +187,11 @@ export default function Register() {
 
                     <TextField
                         label='Email Address'
+                        name='email'
+                        type='email'
                         placeholder='Enter your email address'
+                        value={formdata.email}
+                        onChange={handleChange}
                         fullWidth
                         required
                         sx={{
@@ -113,12 +202,21 @@ export default function Register() {
                     <Autocomplete
                         disablePortal
                         options={university}
+                        value={university.find((uni) => uni._id === formdata.universityId) || null}
+                        onChange={(_, selectedUniversity) => {
+                            setFormData({
+                                ...formdata,
+                                universityId: selectedUniversity?._id || ''
+                            });
+                        }}
                         getOptionLabel={(option) => option.uniName}
                         sx={{ width: 300 }}
                         renderInput={(params) => <TextField {...params} label="University" />}
                     />
 
-                    <TextField
+                    {/* <TextField
+                        name='password'
+                        type='password'
                         label='Password'
                         placeholder='Make a strong password'
                         fullWidth
@@ -126,7 +224,40 @@ export default function Register() {
                         sx={{
                             backgroundColor: 'white'
                         }}
-                    />
+                    /> */}
+
+                    <FormControl sx={{ m: 1, width: '25ch' }} variant="outlined">
+                        <InputLabel htmlFor={`${outlinedPasswordId}-input`}>Password</InputLabel>
+                        <OutlinedInput
+                            id={`${outlinedPasswordId}-input`}
+                            name='password'
+                            placeholder='Make a strong password'
+                            value={formdata.password}
+                            onChange={handleChange}
+                            fullWidth
+                            required
+                            sx={{
+                                backgroundColor: 'white'
+                            }}
+                            type={showPassword ? 'text' : 'password'}
+                            endAdornment={
+                                <InputAdornment position="end">
+                                    <IconButton
+                                        aria-label={
+                                            showPassword ? 'hide the password' : 'display the password'
+                                        }
+                                        onClick={handleClickShowPassword}
+                                        onMouseDown={handleMouseDownPassword}
+                                        onMouseUp={handleMouseUpPassword}
+                                        edge="end"
+                                    >
+                                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                                    </IconButton>
+                                </InputAdornment>
+                            }
+                            label="Password"
+                        />
+                    </FormControl>
 
                     <Button
                         type='submit'
