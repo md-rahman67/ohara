@@ -1,6 +1,7 @@
 import API_URL from "../services/api";
 import { Box, Paper, Typography, Button, TextField } from "@mui/material"
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import * as React from 'react';
 import IconButton from '@mui/material/IconButton';
@@ -23,6 +24,8 @@ interface LoginNotify {
 
 
 export default function Login({ setError, setSuccess }: LoginNotify) {
+    const navigate = useNavigate();
+
     const outlinedPasswordId = React.useId();
     const [showPassword, setShowPassword] = React.useState(false);
 
@@ -71,6 +74,7 @@ export default function Login({ setError, setSuccess }: LoginNotify) {
             }
 
             setSuccess(result.message || 'Account created successfully');
+            navigate('/');
 
             setFormData({
                 email: '',
