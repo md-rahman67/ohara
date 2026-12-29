@@ -15,7 +15,14 @@ interface LoginForm {
     email: string;
     password: string
 };
-export default function Login() {
+
+interface LoginNotify {
+    setError: (message: string | null) => void;
+    setSuccess: (message: string | null) => void;
+};
+
+
+export default function Login({ setError, setSuccess }: LoginNotify) {
     const outlinedPasswordId = React.useId();
     const [showPassword, setShowPassword] = React.useState(false);
 
@@ -56,11 +63,14 @@ export default function Login() {
                 body: JSON.stringify(formData),
             });
             result = await response.json();
+
             console.log(result);
 
             if (!response.ok) {
                 throw new Error(result.message || 'Failed to Login');
             }
+
+            setSuccess(result.message || 'Account created successfully');
 
             setFormData({
                 email: '',
@@ -68,7 +78,8 @@ export default function Login() {
             });
 
         } catch (error) {
-            console.log("error: ", error);
+            console.error('Error during Login:', error);
+            setError(result.message || 'Failed to register');
         }
     }
 

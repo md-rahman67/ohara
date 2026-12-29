@@ -23,12 +23,12 @@ interface Formdata {
     password: string
 }
 
-interface RegisterProps {
+interface RegisterNotify {
     setError: (message: string | null) => void;
     setSuccess: (message: string | null) => void;
 }
 
-export default function Register({ setError, setSuccess }: RegisterProps) {
+export default function Register({ setError, setSuccess }: RegisterNotify) {
     const outlinedPasswordId = React.useId();
     const [showPassword, setShowPassword] = React.useState(false);
 

@@ -36,7 +36,7 @@ function App() {
         />
 
         <Route path="/login" element={
-          <Login />
+          <Login setError={setError} setSuccess={setSuccess} />
         } />
 
       </Routes>
