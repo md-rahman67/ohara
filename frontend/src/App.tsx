@@ -1,9 +1,10 @@
 import { Routes, Route } from "react-router-dom"
 import Register from "./pages/Register"
 import { useEffect, useState } from "react"
-import Error from "./components/notifications/error";
-import Success from "./components/notifications/success";
+import Error from "./components/notifications/Error.tsx";
+import Success from "./components/notifications/Success.tsx";
 import Login from "./pages/Login";
+import Home from "./pages/Home";
 
 
 function App() {
@@ -39,6 +40,9 @@ function App() {
           <Login setError={setError} setSuccess={setSuccess} />
         } />
 
+        <Route path="/feed" element={
+          <Home />
+        } />
       </Routes>
     </>
   )

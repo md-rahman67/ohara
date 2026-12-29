@@ -73,8 +73,8 @@ export default function Login({ setError, setSuccess }: LoginNotify) {
                 throw new Error(result.message || 'Failed to Login');
             }
 
-            setSuccess(result.message || 'Account created successfully');
-            navigate('/');
+            setSuccess(result.message || 'You Logged in successfully');
+            navigate('/feed');
 
             setFormData({
                 email: '',
@@ -83,7 +83,7 @@ export default function Login({ setError, setSuccess }: LoginNotify) {
 
         } catch (error) {
             console.error('Error during Login:', error);
-            setError(result.message || 'Failed to register');
+            setError(result.message || 'Failed to login');
         }
     }
 
