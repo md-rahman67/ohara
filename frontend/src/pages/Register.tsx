@@ -1,9 +1,25 @@
 import { Box, Paper, TextField, Button, Autocomplete, Typography } from '@mui/material';
+import { useState, useEffect } from 'react';
+import API_URL from '../services/api';
 
-
-
+interface University {
+    _id: string;
+    uniName: string;
+};
 
 export default function Register() {
+    const [university, setUniversity] = useState<University[]>([]);
+
+    useEffect(() => {
+        const fetchUnis = async () => {
+            const response = await fetch(`${API_URL}/universities`);
+            const data = await response.json();
+            setUniversity(data.data);
+        };
+
+        fetchUnis();
+    }, []);
+
     return (
         <Box
             sx={{
@@ -63,6 +79,61 @@ export default function Register() {
                             fontFamily: 'Roboto, sans-serif'
                         }}
                     >Join your university community</Typography>
+                </Box>
+
+                <Box
+                    component='form'
+                    onSubmit={(event) => event.preventDefault()}
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 2
+                    }}
+                >
+                    <TextField
+                        label='Full Name'
+                        placeholder='Enter your Full name'
+                        fullWidth
+                        required
+                        sx={{
+                            backgroundColor: 'white'
+                        }}
+                    />
+
+                    <TextField
+                        label='Email Address'
+                        placeholder='Enter your email address'
+                        fullWidth
+                        required
+                        sx={{
+                            backgroundColor: 'white'
+                        }}
+                    />
+
+                    <Autocomplete
+                        disablePortal
+                        options={university}
+                        getOptionLabel={(option) => option.uniName}
+                        sx={{ width: 300 }}
+                        renderInput={(params) => <TextField {...params} label="University" />}
+                    />
+
+                    <TextField
+                        label='Password'
+                        placeholder='Make a strong password'
+                        fullWidth
+                        required
+                        sx={{
+                            backgroundColor: 'white'
+                        }}
+                    />
+
+                    <Button
+                        type='submit'
+                        variant='contained'
+                        fullWidth
+                    >Create Account</Button>
+
                 </Box>
             </Paper>
         </Box>
