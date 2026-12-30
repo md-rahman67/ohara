@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Error from "./components/notifications/Error.tsx";
 import Success from "./components/notifications/Success.tsx";
 import Login from "./pages/Login";
-// import Home from "./pages/Home";
+import Home from "./pages/Home";
 import CampusFeed from "./feed/CampusFeed";
 // import Confession from "./feed/Confession.tsx";
 
@@ -45,29 +45,23 @@ function App() {
       ),
     },
 
+
     {
       path: "/campus-feed",
-      element: <CampusFeed setError={setError}
-        setSuccess={setSuccess} />,
+      element: <Home />,
       children: [
-        // {
-        //   path: "/campus-feed",
-        //   element: (
-        //     <CampusFeed
-        //       setError={setError}
-        //       setSuccess={setSuccess}
-        //     />
-        //   ),
-        // },
-        // {
-        //   path: "/confession",
-        //   element: <Confession
-        //     setError={setError}
-        //     setSuccess={setSuccess}
-        //   />
-        // },
+        {
+          index: true,
+          element: (
+            <CampusFeed
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          ),
+        },
       ],
     },
+
   ]);
 
   return (
