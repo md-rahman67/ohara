@@ -10,13 +10,18 @@ export default function Navbar() {
                 height: 64,
                 backgroundColor: 'lightgray',
                 borderBottom: '1px solid #ccc',
+                display: 'flex', alignItems: 'center', justifyContent: 'center'
             }}
         >
             <Typography variant="h6">Campus Feed</Typography>
             <Box sx={{ ml: 'auto' }}>
-                <Typography variant="body2">Search</Typography>
-                <Typography variant="body2">Profile</Typography>
+                <Box>
+                    <input type="text" placeholder="Search..." style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} />
+                    <Box sx={{ ml: 2 }}>
+                        <Typography variant="body2">Profile</Typography>
+                    </Box>
+                </Box>
             </Box>
         </Box>
-    )
+    );
 }

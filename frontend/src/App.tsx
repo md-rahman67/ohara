@@ -40,7 +40,7 @@ function App() {
           <Login setError={setError} setSuccess={setSuccess} />
         } />
 
-        <Route path="/feed" element={
+        <Route path="/home" element={
           <Home />
         } />
       </Routes>
