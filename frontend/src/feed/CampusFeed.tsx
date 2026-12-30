@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import PostCard, { type Post } from "../components/posts/PostCard";
 import API_URL from "../services/api";
 
@@ -23,6 +23,8 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
     const [page, setPage] = useState<number>(1);
     const [hasNextPage, setHasNextPage] = useState<boolean>(true);
     const [loading, setLoading] = useState<boolean>(false);
+
+    const observerRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
 
@@ -70,20 +72,47 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
     }, [page]);
 
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[0];
+
+                if (entry.isIntersecting && hasNextPage && !loading) {
+                    setPage(prev => prev + 1);
+                }
+            },
+            {
+                root: null,
+                rootMargin: "200px",
+                threshold: 0,
+            }
+        );
+
+        const target = observerRef.current;
+
+        if (target) {
+            observer.observe(target);
+        }
+
+        return () => {
+            observer.disconnect();
+        };
+
+    }, [hasNextPage, loading]);
+
+
     return (
         <>
             {posts.map(post => (
                 <PostCard key={post._id} post={post} />
             ))}
 
-            {hasNextPage && (
-                <button
-                    disabled={loading}
-                    onClick={() => setPage(prev => prev + 1)}
-                >
-                    {loading ? "Loading..." : "Load More"}
-                </button>
-            )}
+            <div ref={observerRef}>
+                {loading && <p>Loading more posts...</p>}
+
+                {!hasNextPage && <p>No more posts!</p>}
+            </div>
         </>
     );
 }
