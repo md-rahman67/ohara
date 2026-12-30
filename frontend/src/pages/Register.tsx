@@ -108,7 +108,7 @@ export default function Register({ setError, setSuccess }: RegisterNotify) {
 
         } catch (error) {
             console.error('Error during registration:', error);
-            setSuccess(result.message || 'Failed to register');
+            setError(result.message || 'Failed to register');
         }
     }
 

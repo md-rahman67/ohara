@@ -60,6 +60,7 @@ export default function Login({ setError, setSuccess }: LoginNotify) {
         try {
             const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
                 },
