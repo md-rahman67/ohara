@@ -75,7 +75,7 @@ export default function Login({ setError, setSuccess }: LoginNotify) {
             }
 
             setSuccess(result.message || 'You Logged in successfully');
-            navigate('/feed');
+            navigate('/home');
 
             setFormData({
                 email: '',

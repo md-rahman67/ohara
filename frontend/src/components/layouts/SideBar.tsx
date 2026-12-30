@@ -6,9 +6,10 @@ export default function Sidebar() {
         <>
             <Box
                 sx={{
+                    m: 2,
                     width: 250,
                     height: '100%',
-                    backgroundColor: 'lightgray',
+                    backgroundColor: '#fdffe8',
                     borderRight: '1px solid #ccc',
                 }}
             >

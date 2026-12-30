@@ -8,15 +8,15 @@ export default function Navbar() {
             sx={{
                 width: '100%',
                 height: 64,
-                backgroundColor: 'lightgray',
+                backgroundColor: '#fdffe8',
                 borderBottom: '1px solid #ccc',
-                display: 'flex', alignItems: 'center', justifyContent: 'center'
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 2
             }}
         >
             <Typography variant="h6">Campus Feed</Typography>
-            <Box sx={{ ml: 'auto' }}>
+            <Box>
                 <Box>
-                    <input type="text" placeholder="Search..." style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} />
+                    {/* <input type="text" placeholder="Search..." style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} /> */}
                     <Box sx={{ ml: 2 }}>
                         <Typography variant="body2">Profile</Typography>
                     </Box>

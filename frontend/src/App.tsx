@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom"
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Register from "./pages/Register"
 import { useEffect, useState } from "react"
 import Error from "./components/notifications/Error.tsx";
@@ -23,27 +23,40 @@ function App() {
 
   }, [error, success]);
 
+  const router = createBrowserRouter([
+    {
+      path: "/register",
+      element: (
+        <Register
+          setError={setError}
+          setSuccess={setSuccess}
+        />
+      ),
+    },
+    {
+      path: "/login",
+      element: (
+        <Login
+          setError={setError}
+          setSuccess={setSuccess}
+        />
+      ),
+    },
+    {
+      path: "/home",
+      element: <Home />,
+      children: [
+        // { path: "/home", element: <Home /> },
+      ],
+    },
+  ]);
+
   return (
     <>
       <Success success={success} onClose={() => setSuccess(null)} />
       <Error error={error} onClose={() => setError(null)} />
 
-      <Routes>
-
-        <Route path="/register"
-          element={
-            <Register setError={setError} setSuccess={setSuccess} />
-          }
-        />
-
-        <Route path="/login" element={
-          <Login setError={setError} setSuccess={setSuccess} />
-        } />
-
-        <Route path="/home" element={
-          <Home />
-        } />
-      </Routes>
+      <RouterProvider router={router} />
     </>
   )
 }

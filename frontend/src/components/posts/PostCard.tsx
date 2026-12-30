@@ -3,19 +3,22 @@ import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
 import ChatBubbleOutlined from "@mui/icons-material/ChatBubbleOutlined";
 import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
 
-interface PostCardProps {
+export interface Post {
+    _id: string;
     postType: "meme" | "link" | "thought" | "confession";
     text?: string;
     link?: string;
-    image?: string;
+    images?: { url: string }[];
 }
 
-export default function PostCard({ postType, text, link, image }: PostCardProps) {
+export default function PostCard({ post }: { post: Post }) {
+    const { postType, text, link, images } = post;
+
     return (
         <Card sx={{ maxWidth: 345, mb: 2 }}>
-            {postType === "meme" && image && (
-                <CardMedia component="img" height="194" image={image} alt="Post photo" />
-            )}
+            {images?.map((img) => (
+                <CardMedia key={img.url} component="img" height="194" image={img.url} alt="Post photo" />
+            ))}
 
             <CardContent>
                 {postType === "confession" && (
