@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import PostCard, { type Post } from "../components/posts/PostCard";
 import API_URL from "../services/api";
@@ -5,33 +6,84 @@ import API_URL from "../services/api";
 interface LoginNotify {
     setError: (message: string | null) => void;
     setSuccess: (message: string | null) => void;
-};
+}
+
+interface PostsResponse {
+    message: string;
+    currentPage: number;
+    limit: number;
+    totalPosts: number;
+    hasNextPage: boolean;
+    allPosts: Post[];
+}
 
 export default function Home({ setError, setSuccess }: LoginNotify) {
+
     const [posts, setPosts] = useState<Post[]>([]);
+    const [page, setPage] = useState<number>(1);
+    const [hasNextPage, setHasNextPage] = useState<boolean>(true);
+    const [loading, setLoading] = useState<boolean>(false);
 
     useEffect(() => {
+
         const fetchPosts = async () => {
-            const response = await fetch(`${API_URL}/posts`, {
-                method: 'GET',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json',
+            try {
+                setLoading(true);
+
+                const response = await fetch(
+                    `${API_URL}/posts/?page=${page}`,
+                    {
+                        method: "GET",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                        }
+                    }
+                );
+
+                const data: PostsResponse = await response.json();
+
+                if (!response.ok) {
+                    setError(data.message || "Failed to fetch posts");
+                    return;
                 }
-            });
-            const data = await response.json();
-            console.log(data);
 
-            if (!response.ok) {
-                setError(data.message || "Failed to fetch posts");
-                return;
+                setPosts(prevPosts => [
+                    ...prevPosts,
+                    ...data.allPosts
+                ]);
+
+                setHasNextPage(data.hasNextPage);
+
+                if (page === 1) {
+                    setSuccess("Posts fetched successfully");
+                }
+
+            } catch (error) {
+                setError("Something went wrong while fetching posts");
+            } finally {
+                setLoading(false);
             }
-
-            setPosts(data.allPosts || []);
-            setSuccess("Posts fetched successfully");
         };
-        fetchPosts();
-    }, []);
 
-    return <>{posts.map((post) => <PostCard key={post._id} post={post} />)}</>;
+        fetchPosts();
+
+    }, [page]);
+
+    return (
+        <>
+            {posts.map(post => (
+                <PostCard key={post._id} post={post} />
+            ))}
+
+            {hasNextPage && (
+                <button
+                    disabled={loading}
+                    onClick={() => setPage(prev => prev + 1)}
+                >
+                    {loading ? "Loading..." : "Load More"}
+                </button>
+            )}
+        </>
+    );
 }
