@@ -1,0 +1,16 @@
+import type { Request, Response } from "express";
+import { User } from "./user.model.js";
+import ExpressError from "../../utils/ExpressError.js";
+import { getProfileService } from "./user.services.js";
+
+
+export const getProfile = async (req: Request, res: Response) => {
+    const userId = res.locals.userId;
+
+    if (!userId) {
+        throw new ExpressError(401, "please login first to perform this action");
+    }
+
+    const user = await getProfileService(userId);
+    res.status(200).json({ message: "User profile fetched successfully", user });
+};

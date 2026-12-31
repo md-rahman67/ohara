@@ -5,6 +5,7 @@ import errorHandler from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import universityRoutes from './modules/university/university.routes.js';
 import postRoutes from './modules/post/post.routes.js';
+import userRoutes from './modules/user/user.routes.js';
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(cookieParser());
 app.use('/api/v1', authRoutes);
 app.use('/api/v1', universityRoutes);
 app.use('/api/v1', postRoutes);
+app.use('/api/v1', userRoutes);
 
 
 

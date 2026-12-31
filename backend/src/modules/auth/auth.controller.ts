@@ -3,7 +3,7 @@ import ExpressError from "../../utils/ExpressError.js";
 import { registerSchema, loginSchema } from "./auth.validator.js";
 import { createUser, authenticateUser } from "./auth.service.js";
 import { User } from "../user/user.model.js";
-import { Post } from "../post/post.model.js";
+// import { Post } from "../post/post.model.js";
 
 /** POST /api/auth/register creates a user with a hashed password. */
 export const registerUser = async (req: Request, res: Response) => {
@@ -61,10 +61,9 @@ export const logoutUser = async (req: Request, res: Response) => {
 export const getMe = async (req: Request, res: Response) => {
     const userId = res.locals.userId;
     const user = await User.findById(userId).populate('universityId');
-    const allPostsCount = await Post.countDocuments({ author: userId });
+    // const allPostsCount = await Post.countDocuments({ author: userId });
     res.status(200).json({
         message: "You are authenticated",
-        user,
-        postsCount: allPostsCount
+        user
     });
 };
