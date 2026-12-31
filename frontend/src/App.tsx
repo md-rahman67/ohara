@@ -12,6 +12,7 @@ import Resource from "./feed/Resource.tsx";
 import Thought from "./feed/Thought.tsx";
 import requireAuth from "./services/requireAuth.ts";
 import Profile from "./pages/Profile.tsx";
+import YourPosts from "./pages/YourPosts.tsx";
 
 function App() {
   const [error, setError] = useState<string | null>(null);
@@ -53,6 +54,16 @@ function App() {
       path: "/profile",
       element: (
         <Profile
+          setError={setError}
+          setSuccess={setSuccess}
+        />
+      )
+    },
+
+    {
+      path: "/your-posts",
+      element: (
+        <YourPosts
           setError={setError}
           setSuccess={setSuccess}
         />
@@ -109,6 +120,8 @@ function App() {
             />
           )
         },
+
+
       ],
     },
 
