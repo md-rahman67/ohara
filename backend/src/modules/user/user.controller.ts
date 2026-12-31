@@ -21,7 +21,20 @@ export const usersAllPosts = async (req: Request, res: Response) => {
         throw new ExpressError(401, "please login first to perform this action");
     }
 
-    const allPosts = await usersAllPostsService(userId);
+    const page: number = Number(req.query.page ?? 1);
 
-    res.status(200).json({ message: "User's all posts fetched successfully", allPosts });
+    if (!Number.isInteger(page) || page < 1) {
+        throw new ExpressError(400, "Invalid page number");
+    }
+
+    const result = await usersAllPostsService(userId, page);
+
+    res.status(200).json({
+        message: "User's all posts fetched successfully",
+        currentPage: result.pagination.currentPage,
+        limit: result.pagination.limit,
+        totalPosts: result.pagination.totalPosts,
+        hasNextPage: result.pagination.hasNextPage,
+        allPosts: result.allPosts
+    });
 }

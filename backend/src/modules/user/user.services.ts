@@ -16,7 +16,7 @@ export const getProfileService = async (userId: string) => {
     return user;
 }
 
-export const usersAllPostsService = async (userId: string) => {
+export const usersAllPostsService = async (userId: string, page: number) => {
     const user = await User.findById(userId);
 
     if (!user) {
@@ -27,7 +27,24 @@ export const usersAllPostsService = async (userId: string) => {
         throw new ExpressError(404, "University not found for this user");
     }
 
-    const posts = await Post.find({ author: user._id });
+    const limit = 20;
+    const skip = (page - 1) * limit;
 
-    return posts;
+    const filter = {
+        author: user._id
+    };
+
+    const totalPosts = await Post.countDocuments(filter);
+
+    const posts = await Post.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit);
+
+    return {
+        allPosts: posts,
+        pagination: {
+            currentPage: page,
+            limit,
+            totalPosts,
+            hasNextPage: page * limit < totalPosts
+        }
+    };
 }
