@@ -7,7 +7,9 @@ import Login from "./pages/Login";
 import Home from "./pages/Home";
 import CampusFeed from "./feed/CampusFeed";
 import Confession from "./feed/Confession.tsx";
-
+import Meme from "./feed/Meme.tsx";
+import Resource from "./feed/Resource.tsx";
+import Thought from "./feed/Thought.tsx";
 
 function App() {
   const [error, setError] = useState<string | null>(null);
@@ -62,6 +64,33 @@ function App() {
           path: "confession",
           element: (
             <Confession
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          )
+        },
+        {
+          path: "meme",
+          element: (
+            <Meme
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          )
+        },
+        {
+          path: "thought",
+          element: (
+            <Thought
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          )
+        },
+        {
+          path: "resources",
+          element: (
+            <Resource
               setError={setError}
               setSuccess={setSuccess}
             />
