@@ -6,7 +6,7 @@ import Success from "./components/notifications/Success.tsx";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
 import CampusFeed from "./feed/CampusFeed";
-// import Confession from "./feed/Confession.tsx";
+import Confession from "./feed/Confession.tsx";
 
 
 function App() {
@@ -47,17 +47,25 @@ function App() {
 
 
     {
-      path: "/campus-feed",
       element: <Home />,
       children: [
         {
-          index: true,
+          path: "/campus-feed",
           element: (
             <CampusFeed
               setError={setError}
               setSuccess={setSuccess}
             />
           ),
+        },
+        {
+          path: "confession",
+          element: (
+            <Confession
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          )
         },
       ],
     },
