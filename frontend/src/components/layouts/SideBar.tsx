@@ -1,5 +1,6 @@
 // sidebar for the main layout it'll contains Ohara text logo and campus Feed, confessions, memes, thoughts, resources after one breakline and saved, your posts.
 import { Box, Typography } from "@mui/material";
+import { Link } from "react-router-dom";
 
 export default function Sidebar() {
     return (
@@ -27,7 +28,11 @@ export default function Sidebar() {
                         borderBottom: '1px solid #ccc',
                     }}
                 >
-                    <Typography variant="body2">Campus Feed</Typography>
+                    <Typography variant="body2">
+                        <Link to={"/campus-feed"}>
+                            <button>Campus Feed</button>
+                        </Link>
+                    </Typography>
                 </Box>
                 <Box
                     sx={{
@@ -35,7 +40,11 @@ export default function Sidebar() {
                         borderBottom: '1px solid #ccc',
                     }}
                 >
-                    <Typography variant="body2">Confessions</Typography>
+                    <Typography variant="body2">
+                        <Link to={"/confession"}>
+                            <button>Confessions</button>
+                        </Link>
+                    </Typography>
                 </Box>
                 <Box
                     sx={{
