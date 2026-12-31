@@ -52,7 +52,11 @@ export default function Sidebar() {
                         borderBottom: '1px solid #ccc',
                     }}
                 >
-                    <Typography variant="body2">Memes</Typography>
+                    <Typography variant="body2">
+                        <Link to={"/meme"}>
+                            <button>Memes</button>
+                        </Link>
+                    </Typography>
                 </Box>
                 <Box
                     sx={{
@@ -60,7 +64,11 @@ export default function Sidebar() {
                         borderBottom: '1px solid #ccc',
                     }}
                 >
-                    <Typography variant="body2">Thoughts</Typography>
+                    <Typography variant="body2">
+                        <Link to={"/thought"}>
+                            <button>Thought of the day</button>
+                        </Link>
+                    </Typography>
                 </Box>
                 <Box
                     sx={{
@@ -68,7 +76,11 @@ export default function Sidebar() {
                         borderBottom: '1px solid #ccc',
                     }}
                 >
-                    <Typography variant="body2">Resources</Typography>
+                    <Typography variant="body2">
+                        <Link to={"/resources"}>
+                            <button>Resources</button>
+                        </Link>
+                    </Typography>
                 </Box>
                 <Box
                     sx={{
