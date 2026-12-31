@@ -147,5 +147,12 @@ export const categoryFeed = async (req: Request<{ postType: string }>, res: Resp
 
     const allPosts = await categoryFeedService(userId, postType as PostType, page);
 
-    res.status(200).json({ message: "post Fetched", currentPage: allPosts.pagination.currentPage, limit: allPosts.pagination.limit, totalPosts: allPosts.pagination.totalPosts, hasNextPage: allPosts.pagination.hasNextPage, allPosts: allPosts.allPosts });
+    res.status(200).json({
+        message: "post Fetched",
+        currentPage: allPosts.pagination.currentPage,
+        limit: allPosts.pagination.limit,
+        totalPosts: allPosts.pagination.totalPosts,
+        hasNextPage: allPosts.pagination.hasNextPage,
+        allPosts: allPosts.allPosts
+    });
 }
