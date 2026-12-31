@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useRef } from "react";
 import PostCard, { type Post } from "../components/posts/PostCard";
 import API_URL from "../services/api";
@@ -50,10 +49,11 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                     return;
                 }
 
-                setPosts(prevPosts => [
-                    ...prevPosts,
-                    ...data.allPosts
-                ]);
+                setPosts(prevPosts => {
+                    const oldIds = new Set(prevPosts.map(p => p._id));
+                    const newPosts = data.allPosts.filter(p => !oldIds.has(p._id));
+                    return [...prevPosts, ...newPosts];
+                });
 
                 setHasNextPage(data.hasNextPage);
 
