@@ -96,7 +96,11 @@ export default function Sidebar() {
                         borderBottom: '1px solid #ccc',
                     }}
                 >
-                    <Typography variant="body2">Your Posts</Typography>
+                    <Typography variant="body2">
+                        <Link to={"/your-posts"}>
+                            <button>Your Posts</button>
+                        </Link>
+                    </Typography>
                 </Box>
 
             </Box>
