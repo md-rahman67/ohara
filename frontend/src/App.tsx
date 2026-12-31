@@ -11,6 +11,7 @@ import Meme from "./feed/Meme.tsx";
 import Resource from "./feed/Resource.tsx";
 import Thought from "./feed/Thought.tsx";
 import requireAuth from "./services/requireAuth.ts";
+import Profile from "./pages/Profile.tsx";
 
 function App() {
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +47,16 @@ function App() {
           setSuccess={setSuccess}
         />
       ),
+    },
+
+    {
+      path: "/profile",
+      element: (
+        <Profile
+          setError={setError}
+          setSuccess={setSuccess}
+        />
+      )
     },
 
 
