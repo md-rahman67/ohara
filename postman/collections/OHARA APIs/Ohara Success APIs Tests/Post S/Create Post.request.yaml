@@ -5,11 +5,9 @@ body:
   type: json
   content: "{\r
 
-    \    \"postType\": \"link\",\r
+    \    \"postType\": \"confession\",\r
 
-    \    \"text\": \"link of the Day {{n}}\",\r
-
-    \    \"link\": \"https://www.reddit.com/r/cscareers/comments/1rt99q3/how_do_i_become_a_truly_good_backend_engineer_not/\"\r
+    \    \"text\": \"Confession of the Day {{n}}\"\r
 
     }"
 scripts:
