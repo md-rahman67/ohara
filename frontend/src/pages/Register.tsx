@@ -277,6 +277,16 @@ export default function Register({ setError, setSuccess }: RegisterNotify) {
                     >Create Account</Button>
 
                 </Box>
+
+                <Typography variant="body2"
+                    sx={{
+                        mt: 2,
+                        color: '#7074b3',
+                        fontFamily: 'Roboto, sans-serif'
+                    }}
+                >
+                    Already have an account? <Button onClick={() => window.location.href = '/login'}>Login</Button>
+                </Typography>
             </Paper>
         </Box>
     )
