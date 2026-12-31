@@ -16,7 +16,7 @@ interface PostsResponse {
     allPosts: Post[];
 }
 
-export default function Home({ setError, setSuccess }: LoginNotify) {
+export default function Confession({ setError, setSuccess }: LoginNotify) {
     const [posts, setPosts] = useState<Post[]>([]);
     const [page, setPage] = useState<number>(1);
     const [hasNextPage, setHasNextPage] = useState<boolean>(true);
@@ -42,6 +42,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                 );
 
                 const data: PostsResponse = await response.json();
+
 
                 if (!response.ok) {
                     setError(data.message || "Failed to fetch posts");
@@ -76,6 +77,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
         const observer = new IntersectionObserver(
             (entries) => {
                 const entry = entries[0];
+
 
                 if (entry.isIntersecting && hasNextPage && !loading) {
                     setPage(prev => prev + 1);

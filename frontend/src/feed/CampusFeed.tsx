@@ -43,6 +43,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                 );
 
                 const data: PostsResponse = await response.json();
+                // console.log("API: ", data.currentPage, data.hasNextPage, data.totalPosts, data.allPosts.length);
 
                 if (!response.ok) {
                     setError(data.message || "Failed to fetch posts");
@@ -77,6 +78,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
         const observer = new IntersectionObserver(
             (entries) => {
                 const entry = entries[0];
+                // console.log(entry.isIntersecting, hasNextPage, loading, page);
 
                 if (entry.isIntersecting && hasNextPage && !loading) {
                     setPage(prev => prev + 1);

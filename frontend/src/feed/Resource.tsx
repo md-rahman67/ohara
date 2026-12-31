@@ -1,0 +1,119 @@
+import { useEffect, useState, useRef } from "react";
+import PostCard, { type Post } from "../components/posts/PostCard";
+import API_URL from "../services/api";
+
+interface LoginNotify {
+    setError: (message: string | null) => void;
+    setSuccess: (message: string | null) => void;
+}
+
+interface PostsResponse {
+    message: string;
+    currentPage: number;
+    limit: number;
+    totalPosts: number;
+    hasNextPage: boolean;
+    allPosts: Post[];
+}
+
+export default function Resource({ setError, setSuccess }: LoginNotify) {
+    const [posts, setPosts] = useState<Post[]>([]);
+    const [page, setPage] = useState<number>(1);
+    const [hasNextPage, setHasNextPage] = useState<boolean>(true);
+    const [loading, setLoading] = useState<boolean>(false);
+
+    const observerRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+
+        const fetchPosts = async () => {
+            try {
+                setLoading(true);
+
+                const response = await fetch(
+                    `${API_URL}/posts/category/link/?page=${page}`,
+                    {
+                        method: "GET",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                        }
+                    }
+                );
+
+                const data: PostsResponse = await response.json();
+
+
+                if (!response.ok) {
+                    setError(data.message || "Failed to fetch posts");
+                    return;
+                }
+
+                setPosts(prevPosts => {
+                    const oldIds = new Set(prevPosts.map(p => p._id));
+                    const newPosts = data.allPosts.filter(p => !oldIds.has(p._id));
+                    return [...prevPosts, ...newPosts];
+                });
+
+                setHasNextPage(data.hasNextPage);
+
+                if (page === 1) {
+                    setSuccess("Posts fetched successfully");
+                }
+
+            } catch (error) {
+                setError("Something went wrong while fetching posts");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchPosts();
+
+    }, [page]);
+
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[0];
+
+
+                if (entry.isIntersecting && hasNextPage && !loading) {
+                    setPage(prev => prev + 1);
+                }
+            },
+            {
+                root: null,
+                rootMargin: "200px",
+                threshold: 0,
+            }
+        );
+
+        const target = observerRef.current;
+
+        if (target) {
+            observer.observe(target);
+        }
+
+        return () => {
+            observer.disconnect();
+        };
+
+    }, [hasNextPage, loading]);
+
+
+    return (
+        <>
+            {posts.map(post => (
+                <PostCard key={post._id} post={post} />
+            ))}
+
+            <div ref={observerRef} style={{ minHeight: 40 }}>
+                {loading && <p>Loading more posts...</p>}
+
+                {!hasNextPage && <p>No more posts!</p>}
+            </div>
+        </>
+    );
+}

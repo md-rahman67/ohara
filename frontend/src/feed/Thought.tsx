@@ -16,7 +16,7 @@ interface PostsResponse {
     allPosts: Post[];
 }
 
-export default function Home({ setError, setSuccess }: LoginNotify) {
+export default function Thought({ setError, setSuccess }: LoginNotify) {
     const [posts, setPosts] = useState<Post[]>([]);
     const [page, setPage] = useState<number>(1);
     const [hasNextPage, setHasNextPage] = useState<boolean>(true);
