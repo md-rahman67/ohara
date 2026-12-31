@@ -217,6 +217,16 @@ export default function Login({ setError, setSuccess }: LoginNotify) {
 
                     </Box>
 
+                    <Typography variant="body2"
+                        sx={{
+                            mt: 2,
+                            color: '#7074b3',
+                            fontFamily: 'Roboto, sans-serif'
+                        }}
+                    >
+                        Don't have an account? <Button onClick={() => navigate('/register')}>Register</Button>
+                    </Typography>
+
                 </Paper>
             </Box>
         </>
