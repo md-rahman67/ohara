@@ -75,6 +75,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
 
     useEffect(() => {
+        const scrollRoot = observerRef.current?.closest("main") ?? null;
         const observer = new IntersectionObserver(
             (entries) => {
                 const entry = entries[0];
@@ -85,7 +86,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                 }
             },
             {
-                root: null,
+                root: scrollRoot,
                 rootMargin: "200px",
                 threshold: 0,
             }
