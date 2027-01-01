@@ -2,29 +2,12 @@ import API_URL from "../services/api";
 import { Box, Button, Paper, Typography } from "@mui/material"
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 interface ProfileProps {
     setError: (error: string | null) => void;
     setSuccess: (success: string | null) => void;
 }
-
-//  "user": {
-//         "_id": "6b312a9c76b1eecd432ac68b",
-//         "name": "Student A",
-//         "email": "stda123@gmail.com",
-//         "universityId": {
-//             "_id": "6b27ca76914c905911cc3db4",
-//             "state": "delhi",
-//             "country": "india",
-//             "uniName": "University of Delhi",
-//             "__v": 0,
-//             "city": "delhi",
-//             "createdAt": "2026-12-20T12:30:46.523Z",
-//             "updatedAt": "2026-12-20T12:30:46.523Z"
-//         },
-//         "createdAt": "2026-12-20T12:30:46.523Z",
-//         "updatedAt": "2026-12-20T12:30:46.523Z"
-//     }
 
 interface profileResponse {
     _id: string;
@@ -49,6 +32,8 @@ interface profileAPIresponse {
 }
 
 export default function Profile({ setError, setSuccess }: ProfileProps) {
+    // const navigate = useNavigate();
+
     const [profile, setProfile] = useState<profileResponse>({
         _id: "",
         name: "",
@@ -87,7 +72,27 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
             }
         }
         fetchProfile();
-    }, [])
+    }, []);
+
+    const logout = async () => {
+        try {
+            const response = await fetch(`${API_URL}/auth/logout`, {
+                method: 'POST',
+                credentials: 'include'
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.message || "Failed to logout");
+                return;
+            }
+            // Redirect to login page or perform other actions
+            window.location.href = '/login';
+        } catch (error) {
+            setError("Something went wrong while logging out");
+        }
+    }
     return (
         <Box
             sx={{
@@ -103,16 +108,6 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
                     maxWidth: 400
                 }}
             >
-
-                <Box sx={{ ml: 2 }}>
-                    <Typography variant="body2">
-                        <Link to="/profile">
-                            <Button variant="contained" color="primary">
-                                Profile
-                            </Button>
-                        </Link>
-                    </Typography>
-                </Box>
 
                 <Typography variant="h5" component="h2" gutterBottom>
                     Profile
@@ -137,6 +132,19 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
                 <Typography variant="body1" gutterBottom>
                     Updated At: {profile.universityId.updatedAt}
                 </Typography>
+
+                <Box sx={{ ml: 2 }}>
+                    <Typography variant="body2">
+                        <Link to="/logout">
+                            <Button variant="contained"
+                                color="primary"
+                                onClick={logout}
+                            >
+                                Logout
+                            </Button>
+                        </Link>
+                    </Typography>
+                </Box>
 
             </Paper >
         </Box >
