@@ -2,11 +2,12 @@ import express from 'express';
 import cors, { type CorsOptions } from 'cors';
 import cookieParser from 'cookie-parser';
 import errorHandler from './middleware/errorHandler.js';
+import helmet from 'helmet';
 import authRoutes from './modules/auth/auth.routes.js';
 import universityRoutes from './modules/university/university.routes.js';
 import postRoutes from './modules/post/post.routes.js';
 import userRoutes from './modules/user/user.routes.js';
-import helmet from 'helmet';
+import likeRoutes from './modules/Like/like.route.js';
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use('/api/v1', authRoutes);
 app.use('/api/v1', universityRoutes);
 app.use('/api/v1', postRoutes);
 app.use('/api/v1', userRoutes);
+app.use('/api/v1', likeRoutes);
 
 
 
