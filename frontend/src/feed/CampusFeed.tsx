@@ -20,7 +20,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
     const [posts, setPosts] = useState<Post[]>([]);
     const [page, setPage] = useState<number>(1);
-    const [hasNextPage, setHasNextPage] = useState<boolean>(true);
+    const [hasNextPage, setHasNextPage] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
 
     const observerRef = useRef<HTMLDivElement | null>(null);
@@ -47,6 +47,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
                 if (!response.ok) {
                     setError(data.message || "Failed to fetch posts");
+                    setHasNextPage(false);
                     return;
                 }
 
@@ -64,6 +65,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
             } catch (error) {
                 setError("Something went wrong while fetching posts");
+                setHasNextPage(false);
             } finally {
                 setLoading(false);
             }
@@ -114,7 +116,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
             <div ref={observerRef}>
                 {loading && <p>Loading more posts...</p>}
 
-                {!hasNextPage && <p>No more posts!</p>}
+                {!hasNextPage && !loading && posts.length > 0 && <p>No more posts!</p>}
             </div>
         </>
     );
