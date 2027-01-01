@@ -1,8 +1,7 @@
 import API_URL from "../services/api";
 import { Box, Button, Paper, Typography } from "@mui/material"
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface ProfileProps {
     setError: (error: string | null) => void;
@@ -32,7 +31,7 @@ interface profileAPIresponse {
 }
 
 export default function Profile({ setError, setSuccess }: ProfileProps) {
-    // const navigate = useNavigate();
+    const navigate = useNavigate();
 
     const [profile, setProfile] = useState<profileResponse>({
         _id: "",
@@ -87,8 +86,7 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
                 setError(data.message || "Failed to logout");
                 return;
             }
-            // Redirect to login page or perform other actions
-            window.location.href = '/login';
+            navigate("/login", { replace: true });
         } catch (error) {
             setError("Something went wrong while logging out");
         }
@@ -135,14 +133,13 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
 
                 <Box sx={{ ml: 2 }}>
                     <Typography variant="body2">
-                        <Link to="/logout">
-                            <Button variant="contained"
-                                color="primary"
-                                onClick={logout}
-                            >
-                                Logout
-                            </Button>
-                        </Link>
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            onClick={logout}
+                        >
+                            Logout
+                        </Button>
                     </Typography>
                 </Box>
 
