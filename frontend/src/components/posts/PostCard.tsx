@@ -2,6 +2,7 @@ import { Card, CardActions, CardContent, CardMedia, IconButton, Link, Typography
 import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
 import ChatBubbleOutlined from "@mui/icons-material/ChatBubbleOutlined";
 import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
+import EditOutlined from "@mui/icons-material/EditOutlined";
 
 export interface Post {
     _id: string;
@@ -11,7 +12,7 @@ export interface Post {
     images?: { url: string }[];
 }
 
-export default function PostCard({ post }: { post: Post }) {
+export default function PostCard({ post, onEdit }: { post: Post; onEdit?: () => void }) {
     const { postType, text, link, images } = post;
 
     return (
@@ -34,6 +35,11 @@ export default function PostCard({ post }: { post: Post }) {
                 <IconButton aria-label="Like"><FavoriteBorder /></IconButton>
                 <IconButton aria-label="Comment"><ChatBubbleOutlined /></IconButton>
                 <IconButton aria-label="Save" sx={{ marginLeft: "auto" }}><BookmarkBorder /></IconButton>
+                {onEdit && postType !== "meme" && (
+                    <IconButton aria-label="Edit post" onClick={onEdit}>
+                        <EditOutlined />
+                    </IconButton>
+                )}
             </CardActions>
         </Card>
     );
