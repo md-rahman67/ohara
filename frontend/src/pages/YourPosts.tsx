@@ -3,7 +3,7 @@ import PostCard, { type Post } from "../components/posts/PostCard";
 import API_URL from "../services/api";
 import { Outlet, Link } from "react-router-dom";
 
-import { Typography, Box, Button } from "@mui/material";
+import { Typography, Box, Button, Dialog, DialogActions, DialogTitle } from "@mui/material";
 import EditPostDialog from "../components/posts/EditPostDialog";
 
 interface LoginNotify {
@@ -27,8 +27,63 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
     const [hasNextPage, setHasNextPage] = useState<boolean>(true);
     const [loading, setLoading] = useState<boolean>(false);
     const [editingPost, setEditingPost] = useState<Post | null>(null);
+    const [deletingPost, setDeletingPost] = useState<Post | null>(null);
+    const [deleting, setDeleting] = useState<boolean>(false);
 
     const observerRef = useRef<HTMLDivElement | null>(null);
+
+    const openDeleteDialog = (post: Post) => {
+        setDeletingPost(post);
+    };
+
+    const closeDeleteDialog = () => {
+        if (deleting) {
+            return;
+        }
+
+        setDeletingPost(null);
+    };
+
+    const handleDelete = async () => {
+        if (!deletingPost) {
+            return;
+        }
+
+        setDeleting(true);
+
+        try {
+            const postId = deletingPost._id;
+            const url = `${API_URL}/posts/${postId}`;
+
+            const response = await fetch(url, {
+                method: "DELETE",
+                credentials: "include",
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.message || "Failed to delete post");
+                return;
+            }
+
+            setPosts((currentPosts) => {
+                const postsWithoutDeletedPost = currentPosts.filter((post) => {
+                    return post._id !== postId;
+                });
+
+                return postsWithoutDeletedPost;
+            });
+
+            setSuccess(data.message || "Post deleted successfully");
+            setDeletingPost(null);
+        } catch (error) {
+            console.error("Error deleting post:", error);
+            setError("Failed to delete post. Please try again.");
+        } finally {
+            setDeleting(false);
+        }
+    };
 
     useEffect(() => {
 
@@ -180,6 +235,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                     key={post._id}
                     post={post}
                     onEdit={() => setEditingPost(post)}
+                    onDelete={() => openDeleteDialog(post)}
                 />
             ))}
 
@@ -197,6 +253,29 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                     setSuccess={setSuccess}
                 />
             )}
+
+            <Dialog
+                open={Boolean(deletingPost)}
+                onClose={closeDeleteDialog}
+            >
+                <DialogTitle>Delete this post? This cannot be undone.</DialogTitle>
+                <DialogActions>
+                    <Button
+                        onClick={closeDeleteDialog}
+                        disabled={deleting}
+                    >
+                        Cancel
+                    </Button>
+                    <Button
+                        onClick={handleDelete}
+                        color="error"
+                        variant="contained"
+                        disabled={deleting}
+                    >
+                        {deleting ? "Deleting..." : "Delete"}
+                    </Button>
+                </DialogActions>
+            </Dialog>
 
             <div ref={observerRef}>
                 {loading && <p>Loading more posts...</p>}
