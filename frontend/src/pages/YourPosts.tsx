@@ -4,6 +4,7 @@ import API_URL from "../services/api";
 import { Outlet, Link } from "react-router-dom";
 
 import { Typography, Box, Button } from "@mui/material";
+import EditPostDialog from "../components/posts/EditPostDialog";
 
 interface LoginNotify {
     setError: (message: string | null) => void;
@@ -25,6 +26,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
     const [page, setPage] = useState<number>(1);
     const [hasNextPage, setHasNextPage] = useState<boolean>(true);
     const [loading, setLoading] = useState<boolean>(false);
+    const [editingPost, setEditingPost] = useState<Post | null>(null);
 
     const observerRef = useRef<HTMLDivElement | null>(null);
 
@@ -177,8 +179,24 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
                 <PostCard
                     key={post._id}
                     post={post}
+                    onEdit={() => setEditingPost(post)}
                 />
             ))}
+
+            {editingPost && (
+                <EditPostDialog
+                    post={editingPost}
+                    open={Boolean(editingPost)}
+                    onClose={() => setEditingPost(null)}
+                    onSave={(updatedPost) => {
+                        setPosts(currentPosts => currentPosts.map(post =>
+                            post._id === updatedPost._id ? updatedPost : post
+                        ));
+                    }}
+                    setError={setError}
+                    setSuccess={setSuccess}
+                />
+            )}
 
             <div ref={observerRef}>
                 {loading && <p>Loading more posts...</p>}
