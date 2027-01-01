@@ -139,7 +139,7 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
                 <Button
                     component={Link}
-                    to="t-resources"
+                    to="t-thought"
                     variant="outlined"
                 >
                     Thought
