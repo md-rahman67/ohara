@@ -54,61 +54,6 @@ function App() {
     },
 
     {
-      path: "/profile",
-      loader: requireAuth,
-      element: (
-        <Profile
-          setError={setError}
-          setSuccess={setSuccess}
-        />
-      )
-    },
-
-    {
-      path: "/your-posts",
-      loader: requireAuth,
-      element: (
-        <YourPosts
-          setError={setError}
-          setSuccess={setSuccess}
-        />
-      ),
-      children: [
-        {
-          path: 't-resource',
-          loader: requireAuth,
-          element: (
-            <CreateLink
-              setError={setError}
-              setSuccess={setSuccess}
-            />
-          )
-        },
-        {
-          path: 't-confession',
-          loader: requireAuth,
-          element: (
-            <CreateConfession
-              setError={setError}
-              setSuccess={setSuccess}
-            />
-          )
-        },
-        {
-          path: 't-thought',
-          loader: requireAuth,
-          element: (
-            <CreateThought
-              setError={setError}
-              setSuccess={setSuccess}
-            />
-          )
-        }
-      ]
-    },
-
-
-    {
       element: <Home />,
       loader: requireAuth,
       children: [
@@ -156,6 +101,55 @@ function App() {
               setSuccess={setSuccess}
             />
           )
+        },
+        {
+          path: "profile",
+          element: (
+            <Profile
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          )
+        },
+
+        {
+          path: "/your-posts",
+          loader: requireAuth,
+          element: (
+            <YourPosts
+              setError={setError}
+              setSuccess={setSuccess}
+            />
+          ),
+          children: [
+            {
+              path: 't-resource',
+              element: (
+                <CreateLink
+                  setError={setError}
+                  setSuccess={setSuccess}
+                />
+              )
+            },
+            {
+              path: 't-confession',
+              element: (
+                <CreateConfession
+                  setError={setError}
+                  setSuccess={setSuccess}
+                />
+              )
+            },
+            {
+              path: 't-thought',
+              element: (
+                <CreateThought
+                  setError={setError}
+                  setSuccess={setSuccess}
+                />
+              )
+            }
+          ]
         },
 
 
