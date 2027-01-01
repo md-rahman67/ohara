@@ -5,10 +5,7 @@ export default async function requireAuth() {
     try {
         const response = await fetch(`${API_URL}/auth/me`, {
             method: "GET",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json",
-            },
+            credentials: "include"
         });
 
         if (!response.ok) {
