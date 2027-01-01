@@ -6,6 +6,7 @@ import authRoutes from './modules/auth/auth.routes.js';
 import universityRoutes from './modules/university/university.routes.js';
 import postRoutes from './modules/post/post.routes.js';
 import userRoutes from './modules/user/user.routes.js';
+import helmet from 'helmet';
 
 const app = express();
 
@@ -17,7 +18,7 @@ const corsOptions: CorsOptions = {
 
 //cors middleware
 app.use(cors(corsOptions));
-
+app.use(helmet());
 
 // Global middlewares
 // app.use(express.urlencoded({ extended: true }));
