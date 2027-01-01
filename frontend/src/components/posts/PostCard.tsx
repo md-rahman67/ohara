@@ -3,6 +3,7 @@ import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
 import ChatBubbleOutlined from "@mui/icons-material/ChatBubbleOutlined";
 import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
 import EditOutlined from "@mui/icons-material/EditOutlined";
+import DeleteOutlined from "@mui/icons-material/DeleteOutlined";
 
 export interface Post {
     _id: string;
@@ -12,7 +13,13 @@ export interface Post {
     images?: { url: string }[];
 }
 
-export default function PostCard({ post, onEdit }: { post: Post; onEdit?: () => void }) {
+interface PostCardProps {
+    post: Post;
+    onEdit?: () => void;
+    onDelete?: () => void;
+}
+
+export default function PostCard({ post, onEdit, onDelete }: PostCardProps) {
     const { postType, text, link, images } = post;
 
     return (
@@ -38,6 +45,14 @@ export default function PostCard({ post, onEdit }: { post: Post; onEdit?: () => 
                 {onEdit && postType !== "meme" && (
                     <IconButton aria-label="Edit post" onClick={onEdit}>
                         <EditOutlined />
+                    </IconButton>
+                )}
+                {onDelete && (
+                    <IconButton
+                        aria-label="Delete post"
+                        onClick={onDelete}
+                    >
+                        <DeleteOutlined />
                     </IconButton>
                 )}
             </CardActions>
