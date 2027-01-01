@@ -1,0 +1,1 @@
+/* first have to shift meme images from local storage to cloudinary and then save the url in the database. */
