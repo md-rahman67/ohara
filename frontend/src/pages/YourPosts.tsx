@@ -106,15 +106,27 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
     return (
         <>
-            {posts.map(post => (
-                <PostCard key={post._id} post={post} />
-            ))}
+            <h1>Your Posts</h1>
+            {posts.length === 0 ? (
+                <div>
+                    <h2>Your haven't posted anything yet</h2>
+                    <p>Create your first post now.</p>
+                </div>
+            ) : (
+                <div>
+                    <p>your have {posts.length} posts.</p>
 
-            <div ref={observerRef}>
-                {loading && <p>Loading more posts...</p>}
+                    {posts.map(post => (
+                        <PostCard key={post._id} post={post} />
+                    ))}
 
-                {!hasNextPage && <p>No more posts!</p>}
-            </div>
+                    <div ref={observerRef}>
+                        {loading && <p>Loading more posts...</p>}
+
+                        {!hasNextPage && <p>No more posts!</p>}
+                    </div>
+                </div>
+            )};
         </>
     );
 }
