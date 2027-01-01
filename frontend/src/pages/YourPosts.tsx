@@ -1,6 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import PostCard, { type Post } from "../components/posts/PostCard";
 import API_URL from "../services/api";
+import { Outlet, Link } from "react-router-dom";
+
+import { Typography, Box, Button } from "@mui/material";
 
 interface LoginNotify {
     setError: (message: string | null) => void;
@@ -105,28 +108,86 @@ export default function Home({ setError, setSuccess }: LoginNotify) {
 
 
     return (
-        <>
-            <h1>Your Posts</h1>
-            {posts.length === 0 ? (
-                <div>
-                    <h2>Your haven't posted anything yet</h2>
-                    <p>Create your first post now.</p>
-                </div>
-            ) : (
-                <div>
-                    <p>your have {posts.length} posts.</p>
+        <Box>
 
-                    {posts.map(post => (
-                        <PostCard key={post._id} post={post} />
-                    ))}
+            <Typography variant="h4" gutterBottom>
+                Your Posts
+            </Typography>
 
-                    <div ref={observerRef}>
-                        {loading && <p>Loading more posts...</p>}
+            {posts.length === 0 && (
+                <Box>
 
-                        {!hasNextPage && <p>No more posts!</p>}
-                    </div>
-                </div>
-            )};
-        </>
+                    <Typography variant="h6">
+                        You haven't posted anything yet!
+                    </Typography>
+
+                    <Typography>
+                        What would you like to share with your campus?
+                    </Typography>
+
+                </Box>
+            )}
+
+            <Box
+                sx={{
+                    display: "flex",
+                    gap: 2,
+                    flexWrap: "wrap",
+                    my: 3
+                }}
+            >
+
+                <Button
+                    component={Link}
+                    to="t-resources"
+                    variant="outlined"
+                >
+                    Thought
+                </Button>
+
+                <Button
+                    component={Link}
+                    to="t-confession"
+                    variant="outlined"
+                >
+                    Confession
+                </Button>
+
+                <Button
+                    component={Link}
+                    to="t-meme"
+                    variant="outlined"
+                >
+                    Meme
+                </Button>
+
+                <Button
+                    component={Link}
+                    to="t-resource"
+                    variant="outlined"
+                >
+                    Resource
+                </Button>
+
+            </Box>
+
+            <Outlet />
+
+            {posts.map((post) => (
+                <PostCard
+                    key={post._id}
+                    post={post}
+                />
+            ))}
+
+            <div ref={observerRef}>
+                {loading && <p>Loading more posts...</p>}
+
+                {!hasNextPage && posts.length > 0 && (
+                    <p>No more posts!</p>
+                )}
+            </div>
+
+        </Box>
     );
 }
