@@ -52,6 +52,7 @@ function App() {
 
     {
       path: "/profile",
+      loader: requireAuth,
       element: (
         <Profile
           setError={setError}
@@ -62,6 +63,7 @@ function App() {
 
     {
       path: "/your-posts",
+      loader: requireAuth,
       element: (
         <YourPosts
           setError={setError}
