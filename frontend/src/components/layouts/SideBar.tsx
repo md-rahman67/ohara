@@ -1,4 +1,4 @@
-// sidebar for the main layout it'll contains Ohara text logo and campus Feed, confessions, memes, thoughts, resources after one breakline and saved, your posts.
+// sidebar for the main layout it'll contains Ohara text logo and campus Feed, confessions, memes, thoughts, resources after one break line and saved, your posts.
 import { Box, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 

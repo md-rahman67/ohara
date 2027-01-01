@@ -1,4 +1,4 @@
-/* title should be what i am selectting line if campus feed then campus feed, if confessions then confessions, if memes then memes, if thoughts then thoughts, if resources then resources, if saved then saved, if your posts then your posts. and search bad and profile icon searchbar in middle, profile icon in right selected feed title in left*/
+/* title should be what i am selecting line if campus feed then campus feed, if confessions then confessions, if memes then memes, if thoughts then thoughts, if resources then resources, if saved then saved, if your posts then your posts. and search bad and profile icon searchbar in middle, profile icon in right selected feed title in left*/
 
 import { Box, Button, Typography } from "@mui/material";
 import { Link } from "react-router-dom";

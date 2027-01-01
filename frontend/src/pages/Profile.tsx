@@ -112,21 +112,27 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
                     {profile.name && <span> - {profile.name}</span>}
                     {profile.email && <span> - {profile.email}</span>}
                 </Typography>
+
                 <Typography variant="body1" gutterBottom>
                     University: {profile.universityId.uniName}
                 </Typography>
+
                 <Typography variant="body1" gutterBottom>
                     City: {profile.universityId.city}
                 </Typography>
+
                 <Typography variant="body1" gutterBottom>
                     State: {profile.universityId.state}
                 </Typography>
+
                 <Typography variant="body1" gutterBottom>
                     Country: {profile.universityId.country}
                 </Typography>
+
                 <Typography variant="body1" gutterBottom>
                     Created At: {profile.universityId.createdAt}
                 </Typography>
+
                 <Typography variant="body1" gutterBottom>
                     Updated At: {profile.universityId.updatedAt}
                 </Typography>
