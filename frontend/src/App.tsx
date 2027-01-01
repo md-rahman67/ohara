@@ -13,6 +13,7 @@ import Thought from "./feed/Thought.tsx";
 import requireAuth from "./services/requireAuth.ts";
 import Profile from "./pages/Profile.tsx";
 import YourPosts from "./pages/YourPosts.tsx";
+import CreateLink from "./components/crud/createPosts/CreateLink.tsx";
 
 function App() {
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +70,18 @@ function App() {
           setError={setError}
           setSuccess={setSuccess}
         />
-      )
+      ),
+      children: [
+        {
+          path: 't-resource',
+          element: (
+            <CreateLink
+            // setError={setError}
+            // setSuccess={setSuccess}
+            />
+          )
+        }
+      ]
     },
 
 
