@@ -1,6 +1,7 @@
 import API_URL from "../services/api";
-import { Box, Paper, Typography } from "@mui/material"
+import { Box, Button, Paper, Typography } from "@mui/material"
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 interface ProfileProps {
     setError: (error: string | null) => void;
@@ -102,6 +103,17 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
                     maxWidth: 400
                 }}
             >
+
+                <Box sx={{ ml: 2 }}>
+                    <Typography variant="body2">
+                        <Link to="/profile">
+                            <Button variant="contained" color="primary">
+                                Profile
+                            </Button>
+                        </Link>
+                    </Typography>
+                </Box>
+
                 <Typography variant="h5" component="h2" gutterBottom>
                     Profile
                     {profile.name && <span> - {profile.name}</span>}
@@ -126,7 +138,7 @@ export default function Profile({ setError, setSuccess }: ProfileProps) {
                     Updated At: {profile.universityId.updatedAt}
                 </Typography>
 
-            </Paper>
-        </Box>
+            </Paper >
+        </Box >
     )
 }
