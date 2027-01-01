@@ -76,8 +76,8 @@ function App() {
           path: 't-resource',
           element: (
             <CreateLink
-            // setError={setError}
-            // setSuccess={setSuccess}
+              setError={setError}
+              setSuccess={setSuccess}
             />
           )
         }
