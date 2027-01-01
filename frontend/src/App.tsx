@@ -76,6 +76,7 @@ function App() {
       children: [
         {
           path: 't-resource',
+          loader: requireAuth,
           element: (
             <CreateLink
               setError={setError}
@@ -85,6 +86,7 @@ function App() {
         },
         {
           path: 't-confession',
+          loader: requireAuth,
           element: (
             <CreateConfession
               setError={setError}
@@ -94,6 +96,7 @@ function App() {
         },
         {
           path: 't-thought',
+          loader: requireAuth,
           element: (
             <CreateThought
               setError={setError}
